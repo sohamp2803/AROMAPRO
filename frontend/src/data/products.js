@@ -1,0 +1,48 @@
+import heroImage from '../assets/hero.png'
+
+export const products = [
+  {
+    id: 'everyday-oversized-tee',
+    slug: 'everyday-oversized-tee',
+    name: 'Everyday Oversized Tee',
+    category: 'Oversized tees',
+    categorySlug: 'oversized-tees',
+    price: 1199,
+    image: heroImage,
+    sizes: ['S', 'M', 'L', 'XL'],
+    description: 'An easy-fit tee made for everyday comfort and effortless styling.',
+  },
+  {
+    id: 'core-street-hoodie',
+    slug: 'core-street-hoodie',
+    name: 'Core Street Hoodie',
+    category: 'Hoodies',
+    categorySlug: 'hoodies',
+    price: 2499,
+    image: heroImage,
+    sizes: ['S', 'M', 'L', 'XL'],
+    description: 'A relaxed layer with a soft feel for cooler days and late nights.',
+  },
+  {
+    id: 'daily-cargo-pants',
+    slug: 'daily-cargo-pants',
+    name: 'Daily Cargo Pants',
+    category: 'Bottoms',
+    categorySlug: 'bottoms',
+    price: 2199,
+    image: heroImage,
+    sizes: ['S', 'M', 'L', 'XL'],
+    description: 'Utility-inspired everyday pants with a relaxed, comfortable fit.',
+  },
+  {
+    id: 'graphic-club-tee',
+    slug: 'graphic-club-tee',
+    name: 'Graphic Club Tee',
+    category: 'Oversized tees',
+    categorySlug: 'oversized-tees',
+    price: 1399,
+    image: heroImage,
+    sizes: ['S', 'M', 'L', 'XL'],
+    description: 'A statement graphic tee that keeps your daily rotation fresh.',
+  },
+]
