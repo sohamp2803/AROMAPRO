@@ -1,4 +1,6 @@
+
 import CartPage from '../pages/CartPage.jsx'
+import Contact from '../pages/Contact.jsx'
 import HomePage from '../pages/HomePage.jsx'
 import NotFoundPage from '../pages/NotFoundPage.jsx'
 import ProductPage from '../pages/ProductPage.jsx'
@@ -12,7 +14,10 @@ function AppRoutes() {
   if (path === '/shop') return <ShopPage />
   if (path === '/cart') return <CartPage />
   if (path === '/wishlist') return <WishlistPage />
+  if (path === '/contact-us') return <Contact />
+  if (path === '/contact') return <Contact />
   if (path.startsWith('/products/')) return <ProductPage />
+
   return <NotFoundPage />
 }
 
