@@ -6,25 +6,60 @@ import { images } from '../data/products.js'
 
 const categoryCards = [
   {
-    title: 'Diffusers',
-    tag: '01 · Hardware',
-    to: '/shop?category=diffusers',
+    title: 'New Drops',
+    tag: 'Latest Releases',
+    to: '/new-drops',
+    image: images.sampleKit,
+    alt: 'AromaPro newest drops',
+  },
+  {
+    title: 'Home Diffusers',
+    tag: 'Cold-Air Tech',
+    to: '/diffusers',
+    image: images.x100pro,
+    alt: 'AromaPro X100Pro home diffuser',
+  },
+  {
+    title: 'Portable Edit',
+    tag: 'Mini-Pro',
+    to: '/products/mini-pro',
     image: images.miniPro,
-    alt: 'AromaPro diffuser in a modern interior',
+    alt: 'AromaPro portable Mini-Pro diffuser',
+  },
+  {
+    title: 'Car Scenting',
+    tag: 'Car-Pro',
+    to: '/products/car-pro',
+    image: images.carPro,
+    alt: 'AromaPro Car-Pro diffuser',
   },
   {
     title: 'Fragrance Oils',
-    tag: '02 · Signatures',
-    to: '/shop?category=fragrance-oils',
-    image: images.regal,
-    alt: 'AromaPro signature fragrance oil',
+    tag: 'Pure Blends',
+    to: '/fragrance-oils',
+    image: images.amberRoyale,
+    alt: 'AromaPro Amber Royale fragrance oil',
   },
   {
-    title: 'Commercial Scenting',
-    tag: '03 · Large Spaces',
-    to: '/shop?category=commercial-scenting',
-    image: images.hero,
-    alt: 'AromaPro scenting in a hotel lobby',
+    title: 'Sample Kits',
+    tag: 'Try At Home',
+    to: '/products/oils-sample-kit',
+    image: images.regal,
+    alt: 'AromaPro fragrance oil discovery kit',
+  },
+  {
+    title: 'Commercial',
+    tag: 'Hotels & Retail',
+    to: '/commercial',
+    image: images.a300,
+    alt: 'AromaPro A300 commercial diffuser',
+  },
+  {
+    title: 'HVAC Systems',
+    tag: 'Large Spaces',
+    to: '/products/hc5000',
+    image: images.hc5000,
+    alt: 'AromaPro HC5000 HVAC diffuser',
   },
 ]
 
@@ -40,28 +75,28 @@ function HomePage() {
     <main className="bg-white">
       <HeroBanner />
 
-      <section className="mx-auto max-w-360 px-4 py-12 sm:px-8 sm:py-16 lg:px-12" id="collections">
-        <div className="mb-6 flex items-end justify-between">
+      <section className="w-full py-10 sm:py-14" id="collections">
+        <div className="mb-5 flex items-end justify-between px-4 sm:px-8 lg:px-12">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-500">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-500">
               Shop By Category
             </p>
             <h2 className="mt-1 font-display text-2xl font-bold uppercase tracking-[-0.03em] text-black sm:text-4xl">
-              Find Your Atmosphere
+              Explore The Lineup
             </h2>
           </div>
           <Link
-            className="hidden text-xs font-bold uppercase tracking-[0.14em] text-black underline underline-offset-4 hover:text-neutral-600 sm:inline-block"
+            className="text-xs font-bold uppercase tracking-[0.14em] text-black underline underline-offset-4 hover:text-neutral-600"
             to="/shop"
           >
-            Explore All
+            View All
           </Link>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+        <div className="grid w-full grid-cols-2 gap-1 sm:gap-1.5 lg:grid-cols-4">
           {categoryCards.map((card) => (
             <Link
-              className="group relative isolate aspect-[4/5] overflow-hidden bg-neutral-900"
+              className="group relative isolate aspect-[3/4] overflow-hidden bg-neutral-900"
               key={card.title}
               to={card.to}
             >
@@ -73,17 +108,17 @@ function HomePage() {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+                className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/20 to-transparent"
               />
-              <div className="flex h-full flex-col justify-end p-5 text-white sm:p-6">
-                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-300">
+              <div className="flex h-full flex-col justify-end p-4 text-white sm:p-5">
+                <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-neutral-300">
                   {card.tag}
                 </span>
-                <h3 className="mt-1 font-display text-2xl font-bold uppercase tracking-[-0.02em] sm:text-3xl">
+                <h3 className="mt-1 font-display text-lg font-bold uppercase tracking-[-0.02em] sm:text-2xl">
                   {card.title}
                 </h3>
-                <span className="mt-3 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-white">
-                  Shop Now <ArrowRight size={14} />
+                <span className="mt-2 inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-white/90 transition group-hover:translate-x-1">
+                  Shop <ArrowRight size={12} />
                 </span>
               </div>
             </Link>

@@ -68,79 +68,81 @@ const slides = [
 
 function HeroBanner() {
   const [activeIndex, setActiveIndex] = useState(0)
-  const slide = slides[activeIndex]
 
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveIndex((current) => (current + 1) % slides.length)
-    }, 3000)
+    }, 3500)
 
     return () => clearInterval(timer)
   }, [])
 
   return (
-    <section className="relative isolate min-h-[520px] overflow-hidden bg-black text-white sm:min-h-[600px] lg:min-h-[660px]">
-      {slides.map((item, idx) => (
-        <img
-          alt={item.alt}
-          className={`pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center transition-all duration-1000 ease-out ${
-            idx === activeIndex ? 'scale-105 opacity-100' : 'scale-100 opacity-0'
-          }`}
-          fetchPriority={idx === 0 ? 'high' : 'auto'}
-          key={item.id}
-          src={item.image}
-        />
-      ))}
+    <section className="relative -mt-16 overflow-hidden bg-black text-white">
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/45 to-black/20"
-      />
+        className="flex transition-transform duration-700 ease-in-out"
+        style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+      >
+        {slides.map((slide, idx) => (
+          <div
+            className="relative isolate flex h-[calc(100dvh-33px)] min-h-[600px] w-full shrink-0 flex-col justify-end"
+            key={slide.id}
+          >
+            <img
+              alt={slide.alt}
+              className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center"
+              fetchPriority={idx === 0 ? 'high' : 'auto'}
+              src={slide.image}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/40 to-black/25"
+            />
 
-      <div className="mx-auto flex min-h-[520px] max-w-360 flex-col justify-end px-4 pb-14 pt-16 sm:min-h-[600px] sm:px-8 sm:pb-16 lg:min-h-[660px] lg:px-12">
-        <div className="max-w-2xl">
-          <span className="inline-block bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-black">
-            {slide.tag}
-          </span>
-          <h1 className="mt-4 font-display text-4xl font-bold uppercase leading-[0.95] tracking-[-0.03em] text-white sm:text-6xl lg:text-7xl">
-            {slide.title}
-          </h1>
-          <p className="mt-4 max-w-lg text-sm leading-6 text-neutral-200 sm:text-base">
-            {slide.subtitle}
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link
-              className="inline-flex items-center gap-3 bg-white px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-black transition hover:bg-neutral-200"
-              to={slide.ctaTo}
-            >
-              {slide.ctaLabel}
-              <ArrowRight size={16} />
-            </Link>
-            <Link
-              className="inline-flex items-center gap-3 border border-white bg-black/40 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-white backdrop-blur-xs transition hover:bg-white hover:text-black"
-              to={slide.secondaryTo}
-            >
-              {slide.secondaryLabel}
-            </Link>
+            <div className="mx-auto w-full max-w-360 px-4 pb-16 pt-28 sm:px-8 sm:pb-20 lg:px-12">
+              <div className="max-w-2xl">
+                <span className="inline-block bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-black">
+                  {slide.tag}
+                </span>
+                <h1 className="mt-4 font-display text-4xl font-bold uppercase leading-[0.95] tracking-[-0.03em] text-white sm:text-6xl lg:text-7xl">
+                  {slide.title}
+                </h1>
+                <p className="mt-4 max-w-lg text-sm leading-6 text-neutral-200 sm:text-base">
+                  {slide.subtitle}
+                </p>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <Link
+                    className="inline-flex items-center gap-3 bg-white px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-black transition hover:bg-neutral-200"
+                    to={slide.ctaTo}
+                  >
+                    {slide.ctaLabel}
+                    <ArrowRight size={16} />
+                  </Link>
+                  <Link
+                    className="inline-flex items-center gap-3 border border-white bg-black/40 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-white backdrop-blur-xs transition hover:bg-white hover:text-black"
+                    to={slide.secondaryTo}
+                  >
+                    {slide.secondaryLabel}
+                  </Link>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+        ))}
+      </div>
 
-        <div className="mt-10 flex items-center justify-between border-t border-white/20 pt-4">
-          <div className="flex items-center gap-2">
-            {slides.map((item, idx) => (
-              <button
-                aria-label={`Go to slide ${idx + 1}`}
-                className={`h-1.5 transition-all ${idx === activeIndex ? 'w-8 bg-white' : 'w-4 bg-white/40 hover:bg-white/70'}`}
-                key={item.id}
-                onClick={() => setActiveIndex(idx)}
-                type="button"
-              />
-            ))}
-          </div>
-
-          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/80">
-            0{activeIndex + 1} / 0{slides.length}
-          </span>
-        </div>
+      <div className="absolute inset-x-0 bottom-5 z-20 flex items-center justify-center gap-2">
+        {slides.map((item, idx) => (
+          <button
+            aria-label={`Go to slide ${idx + 1}`}
+            className={`h-1.5 rounded-full transition-all ${
+              idx === activeIndex ? 'w-7 bg-white' : 'w-2 bg-white/45 hover:bg-white/80'
+            }`}
+            key={item.id}
+            onClick={() => setActiveIndex(idx)}
+            type="button"
+          />
+        ))}
       </div>
     </section>
   )
