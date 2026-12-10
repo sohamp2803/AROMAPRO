@@ -1,24 +1,33 @@
-
+import { Route, Routes } from 'react-router'
 import CartPage from '../pages/CartPage.jsx'
+import CommercialPage from '../pages/CommercialPage.jsx'
 import Contact from '../pages/Contact.jsx'
+import DiffusersPage from '../pages/DiffusersPage.jsx'
+import FragranceOilsPage from '../pages/FragranceOilsPage.jsx'
 import HomePage from '../pages/HomePage.jsx'
+import NewDropsPage from '../pages/NewDropsPage.jsx'
 import NotFoundPage from '../pages/NotFoundPage.jsx'
 import ProductPage from '../pages/ProductPage.jsx'
 import ShopPage from '../pages/ShopPage.jsx'
 import WishlistPage from '../pages/WishlistPage.jsx'
 
 function AppRoutes() {
-  const path = window.location.pathname
-
-  if (path === '/') return <HomePage />
-  if (path === '/shop') return <ShopPage />
-  if (path === '/cart') return <CartPage />
-  if (path === '/wishlist') return <WishlistPage />
-  if (path === '/contact-us') return <Contact />
-  if (path === '/contact') return <Contact />
-  if (path.startsWith('/products/')) return <ProductPage />
-
-  return <NotFoundPage />
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/new-drops" element={<NewDropsPage />} />
+      <Route path="/diffusers" element={<DiffusersPage />} />
+      <Route path="/fragrance-oils" element={<FragranceOilsPage />} />
+      <Route path="/commercial" element={<CommercialPage />} />
+      <Route path="/shop" element={<ShopPage />} />
+      <Route path="/cart" element={<CartPage />} />
+      <Route path="/wishlist" element={<WishlistPage />} />
+      <Route path="/contact" element={<Contact />} />
+      <Route path="/contact-us" element={<Contact />} />
+      <Route path="/products/:slug" element={<ProductPage />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  )
 }
 
 export default AppRoutes

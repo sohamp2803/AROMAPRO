@@ -1,30 +1,124 @@
 import { useState } from 'react'
+import { Link, useParams } from 'react-router'
+import { ArrowLeft, Heart, ShieldCheck, Truck } from 'lucide-react'
 import ProductGallery from '../components/product/ProductGallery.jsx'
+import SizeSelector from '../components/product/SizeSelector.jsx'
 import { products } from '../data/products.js'
 import useCart from '../hooks/useCart.js'
+import useWishlist from '../hooks/useWishlist.js'
 import { formatPrice } from '../utils/formatPrice.js'
 
 function ProductPage() {
-  const slug = window.location.pathname.split('/').filter(Boolean).at(-1)
+  const { slug } = useParams()
   const product = products.find((item) => item.slug === slug)
+  const [selectedSize, setSelectedSize] = useState(product?.sizes?.[0] ?? 'Standard')
   const [added, setAdded] = useState(false)
   const { addItem } = useCart()
+  const { toggleWishlist, isWishlisted } = useWishlist()
 
   if (!product) {
-    return <main className="flex min-h-[50vh] flex-col items-center justify-center bg-[#fbfaf6] px-5 text-center"><h1 className="font-serif text-4xl text-[#1e3028]">Product not found</h1><a className="mt-6 bg-[#1e3b32] px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-[#315c4d]" href="/shop">Explore the collection</a></main>
+    return (
+      <main className="flex min-h-[55vh] flex-col items-center justify-center bg-white px-5 text-center">
+        <h1 className="font-display text-3xl font-bold uppercase text-black sm:text-4xl">
+          Product Not Found
+        </h1>
+        <Link
+          className="mt-6 bg-black px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:bg-neutral-800"
+          to="/shop"
+        >
+          Explore Collection
+        </Link>
+      </main>
+    )
   }
 
+  const wishlisted = isWishlisted(product.id)
+  const discountPercent =
+    product.compareAt && product.compareAt > product.price
+      ? Math.round(((product.compareAt - product.price) / product.compareAt) * 100)
+      : 0
+
   return (
-    <main className="mx-auto grid min-h-[65vh] max-w-[1440px] gap-8 bg-[#fbfaf6] px-5 py-8 sm:px-10 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-14 lg:py-16">
+    <main className="mx-auto grid min-h-[65vh] max-w-360 gap-8 bg-white px-4 py-8 sm:px-8 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:px-12 lg:py-14">
       <ProductGallery image={product.image} name={product.name} />
-      <section className="flex flex-col justify-center py-4 lg:px-8">
-        <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#778674]">{product.category}</p>
-        <h1 className="font-serif text-5xl tracking-[-0.045em] text-[#1e3028] sm:text-6xl">{product.name}</h1>
-        <p className="mt-5 flex items-center gap-3 text-lg text-[#263b31]"><span className="font-medium">{product.pricePrefix ? `${product.pricePrefix} ` : ''}{formatPrice(product.price)}</span><del className="text-sm text-[#8b9088]">{formatPrice(product.compareAt)}</del></p>
-        <p className="mt-6 max-w-lg text-sm leading-7 text-[#68746a]">{product.description}</p>
-        <div className="mt-8 flex items-start gap-4 border-y border-[#e7e4dc] py-5"><span aria-hidden="true" className="font-serif text-2xl text-[#a28d60]">✳</span><p className="text-xs leading-5 text-[#293d33]"><strong className="font-semibold">Considered scenting</strong><br /><span className="text-[#778177]">Explore a considered addition to your space.</span></p></div>
-        <button className="mt-7 flex min-h-14 items-center justify-between bg-[#1e3b32] px-6 text-[10px] font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-[#315c4d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#315c4d]" onClick={() => { addItem(product, product.sizes[0]); setAdded(true) }} type="button"><span>{added ? 'Added to your bag ✓' : 'Add to bag'}</span><span>{formatPrice(product.price)}</span></button>
-        <a className="mt-6 w-fit border-b border-[#a5ada3] pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#536356] transition hover:border-[#1e3028] hover:text-[#1e3028]" href="/shop">← Back to the collection</a>
+
+      <section className="flex flex-col justify-center">
+        <Link
+          className="mb-5 inline-flex w-fit items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500 transition hover:text-black"
+          to="/shop"
+        >
+          <ArrowLeft size={14} />
+          Back to Shop
+        </Link>
+
+        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-500">
+          {product.category}
+        </p>
+        <h1 className="mt-2 font-display text-4xl font-bold uppercase tracking-[-0.03em] text-black sm:text-5xl">
+          {product.name}
+        </h1>
+
+        <div className="mt-4 flex items-center gap-3">
+          <span className="text-xl font-bold text-black">
+            {product.pricePrefix ? `${product.pricePrefix} ` : ''}
+            {formatPrice(product.price)}
+          </span>
+          {product.compareAt > product.price && (
+            <del className="text-sm text-neutral-400">{formatPrice(product.compareAt)}</del>
+          )}
+          {discountPercent > 0 && (
+            <span className="bg-rose-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.1em] text-white">
+              SAVE {discountPercent}%
+            </span>
+          )}
+        </div>
+
+        <p className="mt-5 max-w-lg text-sm leading-6 text-neutral-600">
+          {product.description}
+        </p>
+
+        <div className="mt-6">
+          <SizeSelector
+            onSelect={setSelectedSize}
+            selectedSize={selectedSize}
+            sizes={product.sizes}
+          />
+        </div>
+
+        <div className="mt-7 flex gap-3">
+          <button
+            className="flex min-h-13 flex-1 items-center justify-between bg-black px-6 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:bg-neutral-800"
+            onClick={() => {
+              addItem(product, selectedSize)
+              setAdded(true)
+            }}
+            type="button"
+          >
+            <span>{added ? 'Added To Bag ✓' : 'Add To Bag'}</span>
+            <span>{formatPrice(product.price)}</span>
+          </button>
+
+          <button
+            aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+            aria-pressed={wishlisted}
+            className="flex h-13 w-13 items-center justify-center border border-neutral-300 bg-white text-black transition hover:border-black"
+            onClick={() => toggleWishlist(product)}
+            type="button"
+          >
+            <Heart className={wishlisted ? 'fill-rose-600 text-rose-600' : ''} size={18} />
+          </button>
+        </div>
+
+        <div className="mt-8 grid gap-3 border-t border-neutral-200 pt-6 text-xs text-neutral-600 sm:grid-cols-2">
+          <div className="flex items-center gap-2.5">
+            <Truck size={16} className="text-black" />
+            <span>Free express shipping over $150</span>
+          </div>
+          <div className="flex items-center gap-2.5">
+            <ShieldCheck size={16} className="text-black" />
+            <span>Waterless cold-air technology</span>
+          </div>
+        </div>
       </section>
     </main>
   )

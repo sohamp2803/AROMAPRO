@@ -1,7 +1,23 @@
+const announcements = [
+  'FREE EXPRESS SHIPPING ON ORDERS OVER $150',
+  'NEW DROP: WATERLESS COLD-AIR DIFFUSERS',
+  'BUY ANY 2 FRAGRANCE OILS & SAVE 15%',
+  'AUSTRALIA-WIDE DISPATCH FROM MELBOURNE',
+]
+
 function AnnouncementBar() {
+  const items = [...announcements, ...announcements]
+
   return (
-    <div className="flex min-h-9 items-center justify-center bg-[#183a32] px-4 text-center text-[10px] font-medium uppercase tracking-[0.18em] text-[#f5f0e5] sm:text-[11px]">
-      <span>Transform spaces, one scent at a time.</span>
+    <div className="overflow-hidden bg-black py-2 text-white">
+      <div className="animate-marquee flex items-center gap-10 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.16em]">
+        {items.map((text, index) => (
+          <span className="flex items-center gap-10" key={index}>
+            <span>{text}</span>
+            <span aria-hidden="true" className="text-neutral-500">•</span>
+          </span>
+        ))}
+      </div>
     </div>
   )
 }

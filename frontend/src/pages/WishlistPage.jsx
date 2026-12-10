@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import ProductCard from '../components/product/ProductCard.jsx'
 import useWishlist from '../hooks/useWishlist.js'
 
@@ -5,19 +6,36 @@ function WishlistPage() {
   const { items } = useWishlist()
 
   return (
-    <main className="mx-auto min-h-[65vh] max-w-[1440px] bg-[#fbfaf6] px-5 py-10 sm:px-10 sm:py-14 lg:px-14">
-      <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#778674]">AromaPro</p>
-      <h1 className="mb-8 font-serif text-5xl tracking-[-0.045em] text-[#1e3028] sm:mb-12 sm:text-6xl">Your wishlist</h1>
+    <main className="mx-auto min-h-[65vh] max-w-360 bg-white px-4 py-10 sm:px-8 sm:py-14 lg:px-12">
+      <div className="mb-8 border-b border-neutral-200 pb-5">
+        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-500">
+          Saved Items
+        </p>
+        <h1 className="mt-1 font-display text-4xl font-bold uppercase tracking-[-0.03em] text-black sm:text-5xl">
+          Your Wishlist
+        </h1>
+      </div>
+
       {items.length ? (
-        <div className="grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4 lg:gap-x-6">
-          {items.map((product) => <ProductCard key={product.id} product={product} />)}
+        <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-4 lg:gap-x-6">
+          {items.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
         </div>
       ) : (
-        <div className="flex min-h-[300px] flex-col items-center justify-center border-t border-[#e7e4dc] px-6 text-center">
-          <span aria-hidden="true" className="font-serif text-3xl text-[#a28d60]">♡</span>
-          <h2 className="mt-4 font-serif text-3xl text-[#1e3028]">Keep the things you love close.</h2>
-          <p className="mt-2 text-sm text-[#68746a]">Your wishlist is empty for now.</p>
-          <a className="mt-6 bg-[#1e3b32] px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-[#315c4d]" href="/shop">Explore the collection</a>
+        <div className="flex min-h-[300px] flex-col items-center justify-center px-6 text-center">
+          <h2 className="font-display text-3xl font-bold uppercase text-black">
+            Your wishlist is empty.
+          </h2>
+          <p className="mt-2 text-sm text-neutral-600">
+            Save your favourite diffusers and fragrance oils here.
+          </p>
+          <Link
+            className="mt-6 bg-black px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:bg-neutral-800"
+            to="/shop"
+          >
+            Explore Collection
+          </Link>
         </div>
       )}
     </main>

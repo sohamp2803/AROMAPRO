@@ -1,5 +1,6 @@
 
-import React, { useState } from "react";
+import { useState } from "react";
+import { Link } from "react-router";
 import {
   Mail,
   Phone,
@@ -285,9 +286,9 @@ const Contact = () => {
             stores, restaurants and more.
           </p>
 
-          <a href="/contact-us" className="business-btn">
+          <Link to="/contact-us" className="business-btn">
   Discuss Your Project <ArrowRight size={18} />
-</a>
+</Link>
         </div>
       </section>
 

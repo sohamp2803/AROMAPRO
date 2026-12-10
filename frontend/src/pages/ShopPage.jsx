@@ -1,38 +1,104 @@
-import { products } from '../data/products.js'
+import { Link, useSearchParams } from 'react-router'
 import ProductCard from '../components/product/ProductCard.jsx'
 import { categories } from '../data/categories.js'
+import { products } from '../data/products.js'
 
 function ShopPage() {
-  const searchParams = new URLSearchParams(window.location.search)
+  const [searchParams, setSearchParams] = useSearchParams()
   const category = searchParams.get('category')
   const query = searchParams.get('query')?.trim().toLowerCase() ?? ''
   const rawQuery = searchParams.get('query')?.trim() ?? ''
-  const visibleProducts = products.filter((product) => (
-    (!category || product.categorySlug === category)
-    && (!query || `${product.name} ${product.category}`.toLowerCase().includes(query))
-  ))
+
+  const visibleProducts = products.filter(
+    (product) =>
+      (!category || product.categorySlug === category) &&
+      (!query || `${product.name} ${product.category}`.toLowerCase().includes(query)),
+  )
+
   const categoryName = categories.find((item) => item.slug === category)?.name
 
+  function selectCategory(slug) {
+    const next = new URLSearchParams(searchParams)
+    if (slug) {
+      next.set('category', slug)
+    } else {
+      next.delete('category')
+    }
+    setSearchParams(next)
+  }
+
   return (
-    <main className="min-h-[65vh] bg-[#fbfaf6]">
-      <div className="border-b border-[#e7e4dc] bg-[#f2f0e9] px-5 py-12 sm:px-10 sm:py-16 lg:px-14">
-        <div className="mx-auto max-w-[1440px]">
-          <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#778674]">The AromaPro collection</p>
-          <h1 className="font-serif text-5xl tracking-[-0.045em] text-[#1e3028] sm:text-6xl">{rawQuery ? `Search: ${rawQuery}` : (categoryName ?? 'Shop all')}</h1>
-          <p className="mt-4 max-w-lg text-sm leading-6 text-[#68746a]">Fragrance and scenting, thoughtfully chosen for every space.</p>
+    <main className="min-h-[65vh] bg-white">
+      <div className="border-b border-neutral-200 bg-neutral-50 px-4 py-10 sm:px-8 sm:py-14 lg:px-12">
+        <div className="mx-auto max-w-360">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-500">
+            The AromaPro Collection
+          </p>
+          <h1 className="mt-2 font-display text-4xl font-bold uppercase tracking-[-0.03em] text-black sm:text-5xl">
+            {rawQuery ? `Search: ${rawQuery}` : (categoryName ?? 'All Products')}
+          </h1>
+          <p className="mt-3 max-w-lg text-sm text-neutral-600">
+            Waterless cold-air diffusers, signature oils, and commercial scenting essentials.
+          </p>
+
+          <div className="mt-6 flex flex-wrap gap-2">
+            <button
+              className={`px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] transition ${
+                !category
+                  ? 'bg-black text-white'
+                  : 'border border-neutral-300 bg-white text-neutral-700 hover:border-black hover:text-black'
+              }`}
+              onClick={() => selectCategory(null)}
+              type="button"
+            >
+              All
+            </button>
+            {categories.map((item) => (
+              <button
+                className={`px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] transition ${
+                  category === item.slug
+                    ? 'bg-black text-white'
+                    : 'border border-neutral-300 bg-white text-neutral-700 hover:border-black hover:text-black'
+                }`}
+                key={item.slug}
+                onClick={() => selectCategory(item.slug)}
+                type="button"
+              >
+                {item.name}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
-      <section className="mx-auto max-w-[1440px] px-5 py-9 sm:px-10 lg:px-14 lg:py-12">
-        <div className="mb-6 flex items-center justify-between border-b border-[#e7e4dc] pb-4 text-[10px] font-medium uppercase tracking-[0.14em] text-[#788177]">
-          <span>{visibleProducts.length} {visibleProducts.length === 1 ? 'essential' : 'essentials'}</span><span>Prices in AUD</span>
+
+      <section className="mx-auto max-w-360 px-4 py-8 sm:px-8 lg:px-12 lg:py-12">
+        <div className="mb-6 flex items-center justify-between border-b border-neutral-200 pb-4 text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500">
+          <span>
+            {visibleProducts.length} {visibleProducts.length === 1 ? 'Product' : 'Products'}
+          </span>
+          <span>Prices in AUD</span>
         </div>
+
         {visibleProducts.length ? (
-          <div className="grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4 lg:gap-x-6">
-            {visibleProducts.map((product) => <ProductCard key={product.id} product={product} />)}
+          <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-4 lg:gap-x-6">
+            {visibleProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
           </div>
         ) : (
-          <div className="flex min-h-[330px] flex-col items-center justify-center px-6 text-center">
-            <span aria-hidden="true" className="font-serif text-3xl text-[#a28d60]">✳</span><h2 className="mt-4 font-serif text-3xl text-[#1e3028]">Nothing found just yet.</h2><p className="mt-2 text-sm text-[#68746a]">Try a different search or explore the full collection.</p><a className="mt-6 bg-[#1e3b32] px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-[#315c4d]" href="/shop">Browse all products</a>
+          <div className="flex min-h-[300px] flex-col items-center justify-center px-6 text-center">
+            <h2 className="font-display text-2xl font-bold uppercase text-black">
+              Nothing found just yet.
+            </h2>
+            <p className="mt-2 text-sm text-neutral-600">
+              Try a different search or browse the full collection.
+            </p>
+            <Link
+              className="mt-6 bg-black px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:bg-neutral-800"
+              to="/shop"
+            >
+              Browse All Products
+            </Link>
           </div>
         )}
       </section>

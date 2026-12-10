@@ -1,54 +1,189 @@
+import { Link } from 'react-router'
+import { ArrowRight, RefreshCw, ShieldCheck, Sparkles, Truck } from 'lucide-react'
 import FeaturedProducts from '../components/home/FeaturedProducts.jsx'
 import HeroBanner from '../components/home/HeroBanner.jsx'
 import { images } from '../data/products.js'
 
+const categoryCards = [
+  {
+    title: 'Diffusers',
+    tag: '01 · Hardware',
+    to: '/shop?category=diffusers',
+    image: images.miniPro,
+    alt: 'AromaPro diffuser in a modern interior',
+  },
+  {
+    title: 'Fragrance Oils',
+    tag: '02 · Signatures',
+    to: '/shop?category=fragrance-oils',
+    image: images.regal,
+    alt: 'AromaPro signature fragrance oil',
+  },
+  {
+    title: 'Commercial Scenting',
+    tag: '03 · Large Spaces',
+    to: '/shop?category=commercial-scenting',
+    image: images.hero,
+    alt: 'AromaPro scenting in a hotel lobby',
+  },
+]
+
+const trustItems = [
+  { icon: Sparkles, title: 'Waterless Cold-Air', desc: 'Pure micro-mist diffusion' },
+  { icon: Truck, title: 'Express Dispatch', desc: 'Fast Australia-wide shipping' },
+  { icon: ShieldCheck, title: 'Australian Support', desc: 'Dedicated Melbourne team' },
+  { icon: RefreshCw, title: 'Easy Returns', desc: '30-day peace of mind' },
+]
+
 function HomePage() {
   return (
-    <main>
+    <main className="bg-white">
       <HeroBanner />
-      <section className="bg-[#fbfaf6] px-5 py-16 sm:px-10 sm:py-20 lg:px-14 lg:py-24" id="collections">
-        <div className="mx-auto max-w-[1440px]">
-          <div className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
-            <div><p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#778674]">Made for every kind of space</p><h2 className="font-serif text-4xl tracking-[-0.035em] text-[#1e3028] sm:text-5xl">Find your atmosphere</h2></div>
-            <p className="max-w-xs text-sm leading-6 text-[#68746a] sm:text-right">Scented rituals for home, travel and beyond.</p>
+
+      <section className="mx-auto max-w-360 px-4 py-12 sm:px-8 sm:py-16 lg:px-12" id="collections">
+        <div className="mb-6 flex items-end justify-between">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-500">
+              Shop By Category
+            </p>
+            <h2 className="mt-1 font-display text-2xl font-bold uppercase tracking-[-0.03em] text-black sm:text-4xl">
+              Find Your Atmosphere
+            </h2>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <a className="group relative isolate h-[340px] overflow-hidden bg-[#263b31] sm:col-span-2 sm:h-[390px] lg:col-span-1 lg:h-[450px]" href="/shop?category=diffusers">
-              <img alt="AromaPro diffuser in a softly styled interior" className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" loading="lazy" src={images.miniPro} />
-              <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#101b17]/80 via-[#101b17]/10 to-transparent" />
-              <span className="absolute bottom-7 left-7 text-white"><small className="block text-[9px] uppercase tracking-[0.2em] text-white/75">01 — The instrument</small><strong className="mt-2 block font-serif text-4xl font-normal">Diffusers</strong><em className="mt-3 block text-[10px] not-italic uppercase tracking-[0.16em]">Explore diffusers ↗</em></span>
-            </a>
-            <a className="group relative isolate h-[340px] overflow-hidden bg-[#6b695b] sm:h-[390px] lg:h-[450px]" href="/shop?category=fragrance-oils">
-              <img alt="AromaPro signature fragrance oil" className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" loading="lazy" src={images.regal} />
-              <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#101b17]/75 via-transparent to-transparent" />
-              <span className="absolute bottom-7 left-7 text-white"><small className="block text-[9px] uppercase tracking-[0.2em] text-white/75">02 — The signature</small><strong className="mt-2 block max-w-[250px] font-serif text-3xl font-normal leading-tight sm:text-4xl">Signature fragrance oils</strong><em className="mt-3 block text-[10px] not-italic uppercase tracking-[0.16em]">Find your scent ↗</em></span>
-            </a>
-            <a className="group relative isolate h-[340px] overflow-hidden bg-[#405449] sm:col-span-2 sm:h-[390px] lg:col-span-1 lg:h-[450px]" href="/shop?category=commercial-scenting">
-              <img alt="AromaPro scenting in an elegant hotel interior" className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" loading="lazy" src={images.hero} />
-              <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#101b17]/75 via-transparent to-transparent" />
-              <span className="absolute bottom-7 left-7 text-white"><small className="block text-[9px] uppercase tracking-[0.2em] text-white/75">03 — The experience</small><strong className="mt-2 block max-w-[250px] font-serif text-3xl font-normal leading-tight sm:text-4xl">Commercial scenting</strong><em className="mt-3 block text-[10px] not-italic uppercase tracking-[0.16em]">For your business ↗</em></span>
-            </a>
-          </div>
+          <Link
+            className="hidden text-xs font-bold uppercase tracking-[0.14em] text-black underline underline-offset-4 hover:text-neutral-600 sm:inline-block"
+            to="/shop"
+          >
+            Explore All
+          </Link>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+          {categoryCards.map((card) => (
+            <Link
+              className="group relative isolate aspect-[4/5] overflow-hidden bg-neutral-900"
+              key={card.title}
+              to={card.to}
+            >
+              <img
+                alt={card.alt}
+                className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                loading="lazy"
+                src={card.image}
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
+              />
+              <div className="flex h-full flex-col justify-end p-5 text-white sm:p-6">
+                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-300">
+                  {card.tag}
+                </span>
+                <h3 className="mt-1 font-display text-2xl font-bold uppercase tracking-[-0.02em] sm:text-3xl">
+                  {card.title}
+                </h3>
+                <span className="mt-3 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-white">
+                  Shop Now <ArrowRight size={14} />
+                </span>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
+
       <FeaturedProducts />
-      <section className="grid bg-[#eae8df] lg:min-h-[570px] lg:grid-cols-2">
-        <div className="relative min-h-[370px] overflow-hidden bg-[#d7d4ca] sm:min-h-[500px]">
-          <img alt="The portable AromaPro Mini-Pro diffuser" className="absolute inset-0 h-full w-full object-cover object-center" loading="lazy" src={images.miniPro} />
-          <span className="absolute bottom-5 left-5 bg-[#fbfaf6]/90 px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#263b31] sm:bottom-8 sm:left-8">The Mini-Pro · Made to move</span>
+
+      <section className="mx-auto grid max-w-360 gap-3 px-4 pb-14 sm:grid-cols-2 sm:gap-4 sm:px-8 lg:px-12">
+        <div className="group relative isolate flex min-h-[380px] flex-col justify-end overflow-hidden bg-neutral-900 p-6 text-white sm:min-h-[460px] sm:p-8">
+          <img
+            alt="The portable AromaPro Mini-Pro diffuser"
+            className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            loading="lazy"
+            src={images.miniPro}
+          />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+          <span className="w-fit bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-black">
+            Portable Edit
+          </span>
+          <h2 className="mt-3 font-display text-3xl font-bold uppercase tracking-[-0.03em] sm:text-4xl">
+            Small In Form. Unforgettable.
+          </h2>
+          <p className="mt-2 max-w-md text-sm text-neutral-200">
+            Meet the rechargeable Mini-Pro. Cordless waterless diffusion for wherever you move.
+          </p>
+          <Link
+            className="mt-5 inline-flex w-fit items-center gap-2 bg-white px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-black transition hover:bg-neutral-200"
+            to="/products/mini-pro"
+          >
+            Discover Mini-Pro <ArrowRight size={14} />
+          </Link>
         </div>
-        <div className="relative flex flex-col justify-center px-7 py-14 sm:px-12 lg:px-[10%] lg:py-20">
-          <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#778674]">A ritual, wherever you are</p>
-          <h2 className="font-serif text-[clamp(2.8rem,5vw,4.7rem)] leading-[1.02] tracking-[-0.04em] text-[#1e3028]">Small in form.<br /><i className="font-normal text-[#617669]">Impossible to forget.</i></h2>
-          <p className="mt-6 max-w-lg text-sm leading-7 text-[#58645b]">Meet the rechargeable Mini-Pro. Portable waterless cold-air diffusion brings a considered atmosphere to the spaces you move through.</p>
-          <a className="mt-8 inline-flex w-fit items-center gap-8 bg-[#1e3b32] px-6 py-4 text-[10px] font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-[#315c4d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#315c4d]" href="/products/mini-pro">Discover Mini-Pro <span aria-hidden="true" className="text-base">↗</span></a>
-          <span className="mt-10 text-[9px] uppercase tracking-[0.2em] text-[#778674]">01 — Designed to move</span>
+
+        <div className="group relative isolate flex min-h-[380px] flex-col justify-end overflow-hidden bg-neutral-900 p-6 text-white sm:min-h-[460px] sm:p-8">
+          <img
+            alt="AromaPro sample oil kit"
+            className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            loading="lazy"
+            src={images.sampleKit}
+          />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+          <span className="w-fit bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-black">
+            Discovery Kit
+          </span>
+          <h2 className="mt-3 font-display text-3xl font-bold uppercase tracking-[-0.03em] sm:text-4xl">
+            Find Your Signature Scent.
+          </h2>
+          <p className="mt-2 max-w-md text-sm text-neutral-200">
+            Curated fragrance oil blends inspired by iconic hotels and modern sanctuaries.
+          </p>
+          <Link
+            className="mt-5 inline-flex w-fit items-center gap-2 bg-white px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-black transition hover:bg-neutral-200"
+            to="/shop?category=fragrance-oils"
+          >
+            Shop Oils <ArrowRight size={14} />
+          </Link>
         </div>
       </section>
-      <section aria-label="AromaPro values" className="mx-auto grid max-w-[1440px] divide-y divide-[#e5e1d7] bg-[#fbfaf6] px-6 py-8 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-10 sm:py-10 lg:px-14">
-        <div className="flex items-start gap-4 py-5 sm:px-5 sm:py-2"><span aria-hidden="true" className="font-serif text-2xl text-[#a28d60]">✳</span><p className="text-xs leading-5 text-[#6a746b]"><strong className="font-semibold text-[#24352d]">Waterless cold-air technology</strong><br />A considered approach to scenting.</p></div>
-        <div className="flex items-start gap-4 py-5 sm:px-5 sm:py-2"><span aria-hidden="true" className="font-serif text-2xl text-[#a28d60]">⌂</span><p className="text-xs leading-5 text-[#6a746b]"><strong className="font-semibold text-[#24352d]">Australia-based support</strong><br />Here when you need us.</p></div>
-        <div className="flex items-start gap-4 py-5 sm:px-5 sm:py-2"><span aria-hidden="true" className="font-serif text-2xl text-[#a28d60]">◌</span><p className="text-xs leading-5 text-[#6a746b]"><strong className="font-semibold text-[#24352d]">For home and business</strong><br />Scent for every kind of space.</p></div>
+
+      <section className="bg-black py-14 text-white sm:py-16">
+        <div className="mx-auto flex max-w-360 flex-col items-start justify-between gap-6 px-4 sm:px-8 md:flex-row md:items-center lg:px-12">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-400">
+              AromaPro For Business
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-[-0.03em] sm:text-4xl">
+              Scenting For Hotels, Retail & Studios
+            </h2>
+            <p className="mt-2 max-w-xl text-sm text-neutral-300">
+              Elevate your brand atmosphere with high-capacity HVAC and standalone commercial diffusers.
+            </p>
+          </div>
+          <Link
+            className="inline-flex shrink-0 items-center gap-2 bg-white px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-black transition hover:bg-neutral-200"
+            to="/contact"
+          >
+            Book A Consultation <ArrowRight size={15} />
+          </Link>
+        </div>
+      </section>
+
+      <section aria-label="AromaPro values" className="border-t border-neutral-200 bg-neutral-50">
+        <div className="mx-auto grid max-w-360 grid-cols-2 divide-x divide-y divide-neutral-200 sm:grid-cols-4 sm:divide-y-0">
+          {trustItems.map((item) => {
+            const Icon = item.icon
+            return (
+              <div className="flex items-start gap-3.5 p-5 sm:p-7" key={item.title}>
+                <Icon className="mt-0.5 shrink-0 text-black" size={20} strokeWidth={1.8} />
+                <div>
+                  <h3 className="text-xs font-bold uppercase tracking-[0.1em] text-black">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-neutral-600">{item.desc}</p>
+                </div>
+              </div>
+            )
+          })}
+        </div>
       </section>
     </main>
   )

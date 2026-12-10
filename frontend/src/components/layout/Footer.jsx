@@ -1,45 +1,96 @@
-
 import { useState } from 'react'
+import { Link } from 'react-router'
+import { ArrowRight } from 'lucide-react'
 
 function Footer() {
   const [subscribed, setSubscribed] = useState(false)
+  const [email, setEmail] = useState('')
 
   return (
-    <footer className="bg-[#19382f] text-[#f4f0e7]">
-      <div className="mx-auto grid max-w-[1440px] gap-12 px-6 py-14 sm:px-10 lg:grid-cols-[1.2fr_1.2fr_1fr] lg:gap-20 lg:px-14 lg:py-20">
+    <footer className="bg-black text-white">
+      <div className="mx-auto grid max-w-360 gap-10 px-4 py-14 sm:px-8 lg:grid-cols-[1.3fr_1fr_1fr_1.3fr] lg:gap-12 lg:px-12 lg:py-16">
         <div>
-          <a className="font-serif text-[32px] tracking-[-0.06em] text-[#fbfaf6]" href="/">aroma<span className="ml-1 font-sans text-[11px] font-semibold tracking-[0.22em] text-[#c5bd9d]">PRO</span></a>
-          <p className="mt-4 max-w-xs font-serif text-2xl leading-snug text-[#ded9ca]">Make room for a feeling.</p>
-          <p className="mt-5 text-[10px] uppercase tracking-[0.18em] text-[#bdc6b8]">AromaPro Australia</p>
-        </div>
-        <div className="grid grid-cols-2 gap-8">
-          <div className="flex flex-col items-start gap-3">
-            <h2 className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#c5bd9d]">Explore</h2>
-            <a className="text-sm text-[#f4f0e7] transition hover:text-white" href="/shop">Shop all</a>
-            <a className="text-sm text-[#f4f0e7] transition hover:text-white" href="/shop?category=diffusers">Diffusers</a>
-            <a className="text-sm text-[#f4f0e7] transition hover:text-white" href="/shop?category=fragrance-oils">Fragrance oils</a>
-          </div>
-          <div className="flex flex-col items-start gap-3">
-            <h2 className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#c5bd9d]">Discover</h2>
-            <a className="text-sm text-[#f4f0e7] transition hover:text-white" href="/shop?category=commercial-scenting">Commercial scenting</a>
-            <a className="text-sm text-[#f4f0e7] transition hover:text-white" href="/wishlist">Wishlist</a>
-            <a className="text-sm text-[#f4f0e7] transition hover:text-white" href="/cart">Your bag</a>
-            <a className="text-sm text-[#f4f0e7] transition hover:text-white" href="" rel="noreferrer" target="_blank">About AromaPro</a>
-            <a className="text-sm text-[#f4f0e7] transition hover:text-white" href="/contact" rel="noreferrer" target="_blank">Contact</a>
+          <Link
+            className="font-display text-2xl font-bold uppercase tracking-[-0.04em] text-white"
+            to="/"
+          >
+            AROMA<span className="ml-0.5 font-medium text-neutral-400">PRO</span>
+          </Link>
+          <p className="mt-4 max-w-xs text-sm leading-6 text-neutral-400">
+            Waterless cold-air scenting engineered for modern homes, studios, and commercial spaces across Australia.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3 text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-300">
+            <a className="border border-neutral-700 px-3 py-1.5 transition hover:border-white hover:text-white" href="https://instagram.com" rel="noreferrer" target="_blank">Instagram</a>
+            <a className="border border-neutral-700 px-3 py-1.5 transition hover:border-white hover:text-white" href="https://facebook.com" rel="noreferrer" target="_blank">Facebook</a>
+            <a className="border border-neutral-700 px-3 py-1.5 transition hover:border-white hover:text-white" href="https://youtube.com" rel="noreferrer" target="_blank">YouTube</a>
           </div>
         </div>
-        <form onSubmit={(event) => { event.preventDefault(); setSubscribed(true) }}>
-          <label className="font-serif text-2xl" htmlFor="newsletter-email">A little more atmosphere.</label>
-          <p className="mt-2 text-sm text-[#c4cbbf]">Notes on fragrance, spaces and new arrivals.</p>
-          <div className="mt-5 flex border-b border-[#8c9a8b]">
-            <input aria-label="Email address" className="min-w-0 flex-1 bg-transparent py-3 text-sm text-white outline-none placeholder:text-[#c4cbbf] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#c5bd9d]" id="newsletter-email" placeholder="Your email address" required type="email" />
-            <button aria-label="Subscribe" className="px-3 text-xl text-[#e2d7b6] transition hover:text-white focus-visible:outline-2 focus-visible:outline-[#e2d7b6]" type="submit">→</button>
-          </div>
-          {subscribed && <p className="mt-3 text-sm text-[#e2d7b6]" role="status">Thank you for joining us.</p>}
-        </form>
+
+        <div>
+          <h2 className="mb-4 text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-400">Shop</h2>
+          <ul className="flex flex-col gap-2.5 text-sm text-neutral-200">
+            <li><Link className="transition hover:text-white hover:underline" to="/new-drops">New Drops</Link></li>
+            <li><Link className="transition hover:text-white hover:underline" to="/diffusers">Diffusers</Link></li>
+            <li><Link className="transition hover:text-white hover:underline" to="/fragrance-oils">Fragrance Oils</Link></li>
+            <li><Link className="transition hover:text-white hover:underline" to="/commercial">Commercial Scenting</Link></li>
+            <li><Link className="transition hover:text-white hover:underline" to="/products/mini-pro">Mini-Pro Portable</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="mb-4 text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-400">Info & Support</h2>
+          <ul className="flex flex-col gap-2.5 text-sm text-neutral-200">
+            <li><Link className="transition hover:text-white hover:underline" to="/contact">Contact Us</Link></li>
+            <li><Link className="transition hover:text-white hover:underline" to="/wishlist">Wishlist</Link></li>
+            <li><Link className="transition hover:text-white hover:underline" to="/cart">Shopping Bag</Link></li>
+            <li><Link className="transition hover:text-white hover:underline" to="/contact-us">Commercial Inquiries</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="mb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-400">Join the AromaPro Fam</h2>
+          <p className="text-sm text-neutral-400">
+            Be the first to know about new fragrance drops, exclusive offers, and limited editions.
+          </p>
+          <form
+            className="mt-4 flex border border-neutral-700 bg-neutral-950"
+            onSubmit={(event) => {
+              event.preventDefault()
+              setSubscribed(true)
+              setEmail('')
+            }}
+          >
+            <label className="sr-only" htmlFor="newsletter-email">Email address</label>
+            <input
+              className="min-w-0 flex-1 bg-transparent px-3.5 py-3 text-sm text-white outline-none placeholder:text-neutral-500"
+              id="newsletter-email"
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="Enter your email"
+              required
+              type="email"
+              value={email}
+            />
+            <button
+              aria-label="Subscribe"
+              className="flex items-center justify-center bg-white px-4 text-black transition hover:bg-neutral-200"
+              type="submit"
+            >
+              <ArrowRight size={18} />
+            </button>
+          </form>
+          {subscribed && (
+            <p className="mt-2.5 text-xs font-medium text-emerald-400" role="status">
+              Welcome to the club. Watch your inbox for our next drop.
+            </p>
+          )}
+        </div>
       </div>
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-2 border-t border-white/15 px-6 py-5 text-[10px] uppercase tracking-[0.13em] text-[#c4cbbf] sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-14">
-        <span>© {new Date().getFullYear()} AromaPro Australia</span><span>Fragrance for considered spaces · Prices in AUD</span>
+
+      <div className="border-t border-neutral-800">
+        <div className="mx-auto flex max-w-360 flex-col gap-3 px-4 py-5 text-[11px] uppercase tracking-[0.14em] text-neutral-400 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
+          <span>© {new Date().getFullYear()} AromaPro Australia. All rights reserved.</span>
+          <span>Prices in AUD · Waterless Cold-Air Scenting</span>
+        </div>
       </div>
     </footer>
   )
