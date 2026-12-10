@@ -1,7 +1,7 @@
 export function formatPrice(amount) {
-  return new Intl.NumberFormat('en-IN', {
+  return new Intl.NumberFormat('en-AU', {
     style: 'currency',
-    currency: 'INR',
+    currency: 'AUD',
     maximumFractionDigits: 0,
   }).format(amount)
 }

@@ -1,5 +1,5 @@
 export const categories = [
-  { name: 'Oversized tees', slug: 'oversized-tees' },
-  { name: 'Hoodies', slug: 'hoodies' },
-  { name: 'Bottoms', slug: 'bottoms' },
+  { name: 'Diffusers', slug: 'diffusers' },
+  { name: 'Signature fragrance oils', slug: 'fragrance-oils' },
+  { name: 'Commercial scenting', slug: 'commercial-scenting' },
 ]
