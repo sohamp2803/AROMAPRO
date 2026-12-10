@@ -23,8 +23,8 @@ function Footer() {
             <a className="text-sm text-[#f4f0e7] transition hover:text-white" href="/shop?category=commercial-scenting">Commercial scenting</a>
             <a className="text-sm text-[#f4f0e7] transition hover:text-white" href="/wishlist">Wishlist</a>
             <a className="text-sm text-[#f4f0e7] transition hover:text-white" href="/cart">Your bag</a>
-            <a className="text-sm text-[#f4f0e7] transition hover:text-white" href="https://aromapro.com.au/pages/about-aromapro" rel="noreferrer" target="_blank">About AromaPro</a>
-            <a className="text-sm text-[#f4f0e7] transition hover:text-white" href="https://aromapro.com.au/pages/contact-us" rel="noreferrer" target="_blank">Contact</a>
+            <a className="text-sm text-[#f4f0e7] transition hover:text-white" href="" rel="noreferrer" target="_blank">About AromaPro</a>
+            <a className="text-sm text-[#f4f0e7] transition hover:text-white" href="" rel="noreferrer" target="_blank">Contact</a>
           </div>
         </div>
         <form onSubmit={(event) => { event.preventDefault(); setSubscribed(true) }}>
