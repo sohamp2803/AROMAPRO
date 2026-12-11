@@ -39,19 +39,20 @@ function ProductPage() {
       : 0
 
   return (
-    <main className="mx-auto grid min-h-[65vh] max-w-360 gap-8 bg-white px-4 py-8 sm:px-8 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:px-12 lg:py-14">
-      <ProductGallery image={product.image} name={product.name} />
+    <main className="mx-auto min-h-[65vh] max-w-360 bg-white px-4 py-8 sm:px-8 sm:py-12 lg:px-12 lg:py-14">
+      <Link
+        className="mb-6 inline-flex w-fit items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500 transition hover:text-black"
+        to="/shop"
+      >
+        <ArrowLeft size={14} />
+        Back to Shop
+      </Link>
 
-      <section className="flex flex-col justify-center">
-        <Link
-          className="mb-5 inline-flex w-fit items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-500 transition hover:text-black"
-          to="/shop"
-        >
-          <ArrowLeft size={14} />
-          Back to Shop
-        </Link>
+      <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+        <ProductGallery image={product.image} name={product.name} />
 
-        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-500">
+        <section className="flex flex-col justify-center">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-500">
           {product.category}
         </p>
         <h1 className="mt-2 font-display text-4xl font-bold uppercase tracking-[-0.03em] text-black sm:text-5xl">
@@ -119,7 +120,8 @@ function ProductPage() {
             <span>Waterless cold-air technology</span>
           </div>
         </div>
-      </section>
+        </section>
+      </div>
     </main>
   )
 }

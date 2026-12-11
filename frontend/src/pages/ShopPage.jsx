@@ -4,7 +4,7 @@ import { categories } from '../data/categories.js'
 import { products } from '../data/products.js'
 
 function ShopPage() {
-  const [searchParams, setSearchParams] = useSearchParams()
+  const [searchParams] = useSearchParams()
   const category = searchParams.get('category')
   const query = searchParams.get('query')?.trim().toLowerCase() ?? ''
   const rawQuery = searchParams.get('query')?.trim() ?? ''
@@ -17,15 +17,7 @@ function ShopPage() {
 
   const categoryName = categories.find((item) => item.slug === category)?.name
 
-  function selectCategory(slug) {
-    const next = new URLSearchParams(searchParams)
-    if (slug) {
-      next.set('category', slug)
-    } else {
-      next.delete('category')
-    }
-    setSearchParams(next)
-  }
+
 
   return (
     <main className="min-h-[65vh] bg-white">
@@ -41,33 +33,7 @@ function ShopPage() {
             Waterless cold-air diffusers, signature oils, and commercial scenting essentials.
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-2">
-            <button
-              className={`px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] transition ${
-                !category
-                  ? 'bg-black text-white'
-                  : 'border border-neutral-300 bg-white text-neutral-700 hover:border-black hover:text-black'
-              }`}
-              onClick={() => selectCategory(null)}
-              type="button"
-            >
-              All
-            </button>
-            {categories.map((item) => (
-              <button
-                className={`px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] transition ${
-                  category === item.slug
-                    ? 'bg-black text-white'
-                    : 'border border-neutral-300 bg-white text-neutral-700 hover:border-black hover:text-black'
-                }`}
-                key={item.slug}
-                onClick={() => selectCategory(item.slug)}
-                type="button"
-              >
-                {item.name}
-              </button>
-            ))}
-          </div>
+
         </div>
       </div>
 
