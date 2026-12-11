@@ -7,37 +7,33 @@ const roomProducts = [
     id: 'car-pro',
     room: 'Vehicles',
     productName: 'Car-Pro',
-    price: '$99',
     image: images.carPro,
     to: '/products/car-pro',
-    positionClass: 'md:bottom-[20%] md:left-[17%]',
+    positionClass: 'bottom-[14%] left-[4%] sm:bottom-[18%] sm:left-[12%] md:bottom-[20%] md:left-[17%]',
   },
   {
     id: 'x60',
     room: 'Small rooms',
     productName: 'X60 Diffuser',
-    price: '$95',
     image: images.x60,
     to: '/products/x60',
-    positionClass: 'md:left-[20%] md:top-[26%]',
+    positionClass: 'left-[4%] top-[18%] sm:left-[14%] sm:top-[22%] md:left-[20%] md:top-[26%]',
   },
   {
     id: 'x100pro',
     room: 'Medium rooms',
     productName: 'X100Pro',
-    price: '$120',
     image: images.x100pro,
     to: '/products/x100pro',
-    positionClass: 'md:right-[5%] md:top-[24%]',
+    positionClass: 'right-[2%] top-[18%] sm:right-[4%] sm:top-[22%] md:right-[5%] md:top-[24%]',
   },
   {
     id: 'a300',
     room: 'Large rooms',
     productName: 'A300 Tower',
-    price: '$199',
     image: images.a300,
     to: '/products/a300',
-    positionClass: 'md:bottom-[16%] md:right-[6%]',
+    positionClass: 'bottom-[10%] right-[3%] sm:bottom-[14%] sm:right-[5%] md:bottom-[16%] md:right-[6%]',
   },
 ]
 
@@ -80,14 +76,14 @@ function RoomDiffusersSection() {
               src="/images/home-cutaway.jpg"
             />
 
-            {/* DESKTOP OVERLAY HOTSPOTS */}
+            {/* OVERLAY HOTSPOTS (MOBILE & DESKTOP) */}
             {roomProducts.map((item) => (
               <Link
-                className={`group hidden items-center gap-3 rounded-xl border border-white/25 bg-black/75 p-2.5 pr-4 text-white shadow-lg backdrop-blur-md transition hover:scale-[1.03] hover:bg-black md:absolute md:flex ${item.positionClass}`}
+                className={`group absolute flex items-center gap-2 rounded-lg border border-white/25 bg-black/75 p-1.5 pr-2.5 text-white shadow-lg backdrop-blur-md transition hover:scale-[1.03] hover:bg-black sm:gap-2.5 sm:rounded-xl sm:p-2 sm:pr-3.5 md:p-2.5 md:pr-4 ${item.positionClass}`}
                 key={item.id}
                 to={item.to}
               >
-                <div className="h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-white p-1">
+                <div className="h-7 w-7 shrink-0 overflow-hidden rounded-md bg-white p-0.5 sm:h-9 sm:w-9 sm:rounded-lg md:h-11 md:w-11 md:p-1">
                   <img
                     alt={item.productName}
                     className="h-full w-full object-contain"
@@ -95,37 +91,10 @@ function RoomDiffusersSection() {
                   />
                 </div>
                 <div className="text-left">
-                  <p className="text-xs font-bold leading-tight text-white">
+                  <p className="text-[10px] font-bold leading-tight text-white sm:text-[11px] md:text-xs">
                     {item.room}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-neutral-300">
-                    {item.productName}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          {/* MOBILE PRODUCT CARDS */}
-          <div className="mt-6 grid grid-cols-2 gap-3 md:hidden">
-            {roomProducts.map((item) => (
-              <Link
-                className="flex items-center gap-3 rounded-lg border border-neutral-200 bg-neutral-50 p-3 transition hover:border-black"
-                key={item.id}
-                to={item.to}
-              >
-                <div className="h-11 w-11 shrink-0 overflow-hidden rounded-md bg-white p-1">
-                  <img
-                    alt={item.productName}
-                    className="h-full w-full object-contain"
-                    src={item.image}
-                  />
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate text-xs font-bold text-black">
-                    {item.room}
-                  </p>
-                  <p className="truncate text-[11px] text-neutral-600">
+                  <p className="text-[9px] leading-tight text-neutral-300 sm:mt-0.5 sm:text-[10px] md:text-[11px]">
                     {item.productName}
                   </p>
                 </div>
