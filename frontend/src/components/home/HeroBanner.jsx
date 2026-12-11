@@ -85,7 +85,7 @@ function HeroBanner() {
       >
         {slides.map((slide, idx) => (
           <div
-            className="relative isolate flex h-[calc(100dvh-33px)] min-h-[600px] w-full shrink-0 flex-col justify-end"
+            className="relative isolate flex h-[calc(100dvh-33px)] min-h-150 w-full shrink-0 flex-col justify-end"
             key={slide.id}
           >
             <img
@@ -96,7 +96,7 @@ function HeroBanner() {
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/40 to-black/25"
+              className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-black/90 via-black/40 to-black/25"
             />
 
             <div className="mx-auto w-full max-w-360 px-4 pb-16 pt-28 sm:px-8 sm:pb-20 lg:px-12">
