@@ -1,10 +1,11 @@
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { Heart, Plus } from 'lucide-react'
 import useCart from '../../hooks/useCart.js'
 import useWishlist from '../../hooks/useWishlist.js'
 import { formatPrice } from '../../utils/formatPrice.js'
 
 function ProductCard({ product }) {
+  const navigate = useNavigate()
   const { addItem } = useCart()
   const { toggleWishlist, isWishlisted } = useWishlist()
   const wishlisted = isWishlisted(product.id)
@@ -13,6 +14,11 @@ function ProductCard({ product }) {
     product.compareAt && product.compareAt > product.price
       ? Math.round(((product.compareAt - product.price) / product.compareAt) * 100)
       : 0
+
+  function handleQuickAdd() {
+    addItem(product, product.sizes[0])
+    navigate('/cart')
+  }
 
   return (
     <article className="group flex min-w-0 flex-col bg-white">
@@ -48,7 +54,7 @@ function ProductCard({ product }) {
 
         <button
           className="absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-center gap-1.5 bg-black/90 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-transform duration-200 hover:bg-black group-hover:translate-y-0 focus-visible:translate-y-0"
-          onClick={() => addItem(product, product.sizes[0])}
+          onClick={handleQuickAdd}
           type="button"
         >
           <Plus size={14} />
