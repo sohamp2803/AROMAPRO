@@ -11,6 +11,7 @@ import LoginPage from '../pages/LoginPage.jsx'
 import NewDropsPage from '../pages/NewDropsPage.jsx'
 import NotFoundPage from '../pages/NotFoundPage.jsx'
 import ProductPage from '../pages/ProductPage.jsx'
+import ScentStoriesPage from '../pages/ScentStoriesPage.jsx'
 import ShopPage from '../pages/ShopPage.jsx'
 import WholesalePage from '../pages/WholesalePage.jsx'
 import WishlistPage from '../pages/WishlistPage.jsx'
@@ -20,6 +21,7 @@ function AppRoutes() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/new-drops" element={<NewDropsPage />} />
+      <Route path="/scent-stories" element={<ScentStoriesPage />} />
       <Route path="/diffusers" element={<DiffusersPage />} />
       <Route path="/fragrance-oils" element={<FragranceOilsPage />} />
       <Route path="/commercial" element={<CommercialPage />} />

@@ -8,7 +8,7 @@ const navLinks = [
   { label: 'Home', to: '/' },
   { label: 'Collection', to: '/shop', dropdown: true },
   { label: 'About Us', to: '/about' },
-  { label: 'Scent Stories', to: '/new-drops' },
+  { label: 'Scent Stories', to: '/scent-stories' },
   { label: 'Wholesale', to: '/wholesale' },
 ]
 
