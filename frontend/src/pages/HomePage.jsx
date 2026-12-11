@@ -234,9 +234,9 @@ function HomePage() {
             </h2>
           </div>
 
-          {/* FOUR DIFFUSER CARDS */}
+          {/* RESPONSIVE DIFFUSER CARDS */}
           <div className="relative rounded-2xl border border-neutral-300 bg-white p-2 sm:p-4">
-            <div className="grid grid-cols-2 gap-2 bg-[#f4f1eb] sm:grid-cols-4 sm:gap-3">
+            <div className="grid grid-cols-1 gap-2 bg-[#f4f1eb] sm:grid-cols-4 sm:gap-3">
               {diffuserOptions.map((option, index) => {
                 const isSelected =
                   selectedDiffuser.name === option.name
@@ -248,7 +248,9 @@ function HomePage() {
                     aria-label={`Select ${option.name}`}
                     aria-pressed={isSelected}
                     onClick={() => setSelectedDiffuser(option)}
-                    className={`group relative flex min-w-0 flex-col overflow-hidden rounded-xl border p-3 text-left transition-all duration-300 sm:p-4 ${
+                    className={`${
+                      isSelected ? 'flex' : 'hidden sm:flex'
+                    } group relative min-w-0 flex-col overflow-hidden rounded-xl border p-3 text-left transition-all duration-300 sm:p-4 ${
                       isSelected
                         ? 'border-black bg-black text-white shadow-lg'
                         : 'border-neutral-200 bg-white text-black hover:border-neutral-500'
