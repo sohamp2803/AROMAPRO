@@ -62,7 +62,6 @@ function Header() {
   const { items: wishlistItems } = useWishlist()
   const itemCount = items.reduce((total, item) => total + item.quantity, 0)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [searchOpen, setSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const navigate = useNavigate()
 
@@ -70,7 +69,6 @@ function Header() {
     event.preventDefault()
     const trimmed = searchQuery.trim()
     navigate(trimmed ? `/shop?query=${encodeURIComponent(trimmed)}` : '/shop')
-    setSearchOpen(false)
   }
 
   return (
@@ -113,16 +111,30 @@ function Header() {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3.5">
-          <button
-            aria-controls="store-search-panel"
-            aria-expanded={searchOpen}
-            aria-label="Search products"
-            className="flex h-11 w-10 items-center justify-center text-white transition hover:opacity-70"
-            onClick={() => setSearchOpen(!searchOpen)}
-            type="button"
+          <form
+            className="relative flex h-12 w-[140px] items-center rounded-full border border-black/50 bg-white px-4 sm:w-48 md:w-64"
+            id="store-search-panel"
+            onSubmit={handleSearchSubmit}
+            role="search"
           >
-            <Search size={22} strokeWidth={1.8} />
-          </button>
+            <label className="sr-only" htmlFor="store-search">Search products</label>
+            <input
+              className="min-w-0 flex-1 border-0 bg-transparent pr-8 text-[15px] text-slate-800 outline-none placeholder:text-slate-400"
+              id="store-search"
+              name="query"
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder="What are you looking for?"
+              type="search"
+              value={searchQuery}
+            />
+            <button
+              aria-label="Submit search"
+              className="absolute inset-y-0 right-3 flex w-8 items-center justify-center text-slate-900 transition hover:opacity-70"
+              type="submit"
+            >
+              <Search size={20} strokeWidth={1.8} />
+            </button>
+          </form>
 
           <Link
             aria-label="Account"
@@ -203,34 +215,6 @@ function Header() {
         </nav>
       )}
 
-      {searchOpen && (
-        <form
-          className="border-t border-white/15 bg-black/85 px-4 py-4 backdrop-blur-xl sm:px-8 lg:px-12"
-          id="store-search-panel"
-          onSubmit={handleSearchSubmit}
-          role="search"
-        >
-          <div className="mx-auto flex max-w-360 gap-3">
-            <label className="sr-only" htmlFor="store-search">Search products</label>
-            <input
-              autoFocus
-              className="min-w-0 flex-1 border border-white/30 bg-white/10 px-4 py-2.5 text-sm text-white outline-none placeholder:text-neutral-300 focus:border-white"
-              id="store-search"
-              name="query"
-              onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Search diffusers, fragrance oils, commercial..."
-              type="search"
-              value={searchQuery}
-            />
-            <button
-              className="bg-white px-6 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-black transition hover:bg-neutral-200"
-              type="submit"
-            >
-              Search
-            </button>
-          </div>
-        </form>
-      )}
     </header>
   )
 }
