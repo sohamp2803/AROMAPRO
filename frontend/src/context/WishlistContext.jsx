@@ -1,8 +1,28 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import WishlistContext from './wishlistContext.js'
 
+const STORAGE_KEY = 'aromapro_wishlist'
+
+function readStoredWishlist() {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY)
+    const parsed = raw ? JSON.parse(raw) : []
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
+}
+
 export function WishlistProvider({ children }) {
-  const [items, setItems] = useState([])
+  const [items, setItems] = useState(readStoredWishlist)
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
+    } catch {
+      // Ignore storage write errors
+    }
+  }, [items])
 
   function toggleWishlist(product) {
     setItems((currentItems) => (
