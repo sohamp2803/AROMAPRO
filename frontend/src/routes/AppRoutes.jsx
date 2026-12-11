@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router'
+import AboutPage from '../pages/AboutPage.jsx'
 import CartPage from '../pages/CartPage.jsx'
 import CommercialPage from '../pages/CommercialPage.jsx'
 import Contact from '../pages/Contact.jsx'
@@ -10,6 +11,7 @@ import NewDropsPage from '../pages/NewDropsPage.jsx'
 import NotFoundPage from '../pages/NotFoundPage.jsx'
 import ProductPage from '../pages/ProductPage.jsx'
 import ShopPage from '../pages/ShopPage.jsx'
+import WholesalePage from '../pages/WholesalePage.jsx'
 import WishlistPage from '../pages/WishlistPage.jsx'
 
 function AppRoutes() {
@@ -20,6 +22,8 @@ function AppRoutes() {
       <Route path="/diffusers" element={<DiffusersPage />} />
       <Route path="/fragrance-oils" element={<FragranceOilsPage />} />
       <Route path="/commercial" element={<CommercialPage />} />
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/about-us" element={<AboutPage />} />
       <Route path="/shop" element={<ShopPage />} />
       <Route path="/cart" element={<CartPage />} />
       <Route path="/wishlist" element={<WishlistPage />} />
@@ -27,6 +31,7 @@ function AppRoutes() {
       <Route path="/account" element={<LoginPage />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/contact-us" element={<Contact />} />
+      <Route path="/wholesale" element={<WholesalePage />} />
       <Route path="/products/:slug" element={<ProductPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
