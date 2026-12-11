@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import FeaturedProducts from '../components/home/FeaturedProducts.jsx'
 import HeroBanner from '../components/home/HeroBanner.jsx'
+import SignatureScentsSplit from '../components/home/SignatureScentsSplit.jsx'
 import { images, products } from '../data/products.js'
 
 const categoryCards = [
@@ -379,6 +380,8 @@ function HomePage() {
       </section>
 
       <FeaturedProducts />
+
+      <SignatureScentsSplit />
 
       <section className="bg-black py-14 text-white sm:py-20">
         <div className="mx-auto grid max-w-360 gap-10 px-4 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:px-12">
