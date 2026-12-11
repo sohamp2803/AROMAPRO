@@ -1,24 +1,29 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "Gilroy";
-  src: url("/fonts/Gilroy-Light.otf") format("opentype");
-  font-weight: 100 900;
+  font-family: "Gilroy Medium";
+  src: url("./assets/fonts/Gilroy-Medium/gilroy-medium.ttf") format("truetype");
+  font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 
 @theme {
-  --font-sans: "Gilroy", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Gilroy", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Gilroy Medium", Arial, sans-serif;
+  --font-display: "Gilroy Medium", Arial, sans-serif;
 }
 
+html,
 body,
 button,
 input,
 textarea,
 select {
-  font-family: "Gilroy", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Gilroy Medium", Arial, sans-serif;
+}
+
+* {
+  font-family: inherit;
 }
 
 @keyframes marquee {
