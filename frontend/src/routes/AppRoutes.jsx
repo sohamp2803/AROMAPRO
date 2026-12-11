@@ -1,20 +1,20 @@
-import { Route, Routes } from 'react-router'
-import AboutPage from '../pages/AboutPage.jsx'
-import CartPage from '../pages/CartPage.jsx'
-import CheckoutPage from '../pages/CheckoutPage.jsx'
-import CommercialPage from '../pages/CommercialPage.jsx'
-import Contact from '../pages/Contact.jsx'
-import DiffusersPage from '../pages/DiffusersPage.jsx'
-import FragranceOilsPage from '../pages/FragranceOilsPage.jsx'
-import HomePage from '../pages/HomePage.jsx'
-import LoginPage from '../pages/LoginPage.jsx'
-import NewDropsPage from '../pages/NewDropsPage.jsx'
-import NotFoundPage from '../pages/NotFoundPage.jsx'
-import ProductPage from '../pages/ProductPage.jsx'
-import ScentStoriesPage from '../pages/ScentStoriesPage.jsx'
-import ShopPage from '../pages/ShopPage.jsx'
-import WholesalePage from '../pages/WholesalePage.jsx'
-import WishlistPage from '../pages/WishlistPage.jsx'
+import { Route, Routes } from "react-router";
+import AboutPage from "../pages/AboutPage.jsx";
+import CartPage from "../pages/CartPage.jsx";
+import CheckoutPage from "../pages/CheckoutPage.jsx";
+import CommercialPage from "../pages/CommercialPage.jsx";
+import Contact from "../pages/Contact.jsx";
+import DiffusersPage from "../pages/DiffusersPage.jsx";
+import FragranceOilsPage from "../pages/FragranceOilsPage.jsx";
+import HomePage from "../pages/HomePage.jsx";
+import LoginPage from "../pages/LoginPage.jsx";
+import NewDropsPage from "../pages/NewDropsPage.jsx";
+import NotFoundPage from "../pages/NotFoundPage.jsx";
+import ProductPage from "../pages/ProductPage.jsx";
+import ScentStoriesPage from "../pages/ScentStoriesPage.jsx";
+import ShopPage from "../pages/ShopPage.jsx";
+import WholesalePage from "../pages/WholesalePage.jsx";
+import WishlistPage from "../pages/WishlistPage.jsx";
 
 function AppRoutes() {
   return (
@@ -39,7 +39,7 @@ function AppRoutes() {
       <Route path="/products/:slug" element={<ProductPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
-  )
+  );
 }
 
-export default AppRoutes
+export default AppRoutes;
