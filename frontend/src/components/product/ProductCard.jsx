@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { Check, Heart, Plus } from 'lucide-react'
@@ -9,18 +10,28 @@ function ProductCard({ product }) {
   const { addItem } = useCart()
   const { toggleWishlist, isWishlisted } = useWishlist()
   const [added, setAdded] = useState(false)
+
   const wishlisted = isWishlisted(product.id)
 
   useEffect(() => {
     if (!added) return undefined
+
     const timer = window.setTimeout(() => setAdded(false), 1500)
+
     return () => window.clearTimeout(timer)
   }, [added])
 
   const discountPercent =
     product.compareAt && product.compareAt > product.price
-      ? Math.round(((product.compareAt - product.price) / product.compareAt) * 100)
+      ? Math.round(
+          ((product.compareAt - product.price) / product.compareAt) * 100
+        )
       : 0
+
+  function handleQuickAdd() {
+    addItem(product, product.sizes?.[0] ?? 'Standard')
+    setAdded(true)
+  }
 
   return (
     <article className="group flex min-w-0 flex-col bg-white">
@@ -47,11 +58,17 @@ function ProductCard({ product }) {
         <button
           aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
           aria-pressed={wishlisted}
-          className={`absolute right-2.5 top-2.5 z-10 flex h-8 w-8 items-center justify-center bg-white/90 transition hover:bg-white ${wishlisted ? 'text-rose-600' : 'text-black'}`}
+          className={`absolute right-2.5 top-2.5 z-10 flex h-8 w-8 items-center justify-center bg-white/90 transition hover:bg-white ${
+            wishlisted ? 'text-rose-600' : 'text-black'
+          }`}
           onClick={() => toggleWishlist(product)}
           type="button"
         >
-          <Heart className={wishlisted ? 'fill-rose-600' : ''} size={16} strokeWidth={1.8} />
+          <Heart
+            className={wishlisted ? 'fill-rose-600' : ''}
+            size={16}
+            strokeWidth={1.8}
+          />
         </button>
 
         <button
@@ -60,10 +77,7 @@ function ProductCard({ product }) {
               ? 'translate-y-0 bg-emerald-700 hover:bg-emerald-700'
               : 'translate-y-full bg-black/90 hover:bg-black group-hover:translate-y-0'
           }`}
-          onClick={() => {
-            addItem(product, product.sizes?.[0] ?? 'Standard')
-            setAdded(true)
-          }}
+          onClick={handleQuickAdd}
           type="button"
         >
           {added ? <Check size={14} /> : <Plus size={14} />}
@@ -75,20 +89,26 @@ function ProductCard({ product }) {
         <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-500">
           {product.category}
         </p>
+
         <Link
           className="mt-1 font-display text-sm font-bold uppercase tracking-[-0.01em] text-black transition hover:text-neutral-600 sm:text-base"
           to={`/products/${product.slug}`}
         >
           {product.name}
         </Link>
+
         <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs sm:text-sm">
           <span className="font-bold text-black">
             {product.pricePrefix ? `${product.pricePrefix} ` : ''}
             {formatPrice(product.price)}
           </span>
+
           {product.compareAt > product.price && (
-            <del className="text-neutral-400">{formatPrice(product.compareAt)}</del>
+            <del className="text-neutral-400">
+              {formatPrice(product.compareAt)}
+            </del>
           )}
+
           {discountPercent > 0 && (
             <span className="text-[10px] font-bold uppercase tracking-[0.06em] text-rose-600">
               {discountPercent}% OFF

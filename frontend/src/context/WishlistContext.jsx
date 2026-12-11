@@ -1,26 +1,30 @@
 import { useEffect, useState } from 'react'
 import WishlistContext from './wishlistContext.js'
 
-const STORAGE_KEY = 'aromapro_wishlist'
+const wishlistStorageKey = 'aromapro-wishlist'
 
-function readStoredWishlist() {
+function getSavedWishlist() {
+  const savedWishlist = window.localStorage.getItem(wishlistStorageKey)
+
+  if (!savedWishlist) return []
+
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
-    const parsed = raw ? JSON.parse(raw) : []
-    return Array.isArray(parsed) ? parsed : []
-  } catch {
+    const parsedWishlist = JSON.parse(savedWishlist)
+    return Array.isArray(parsedWishlist) ? parsedWishlist : []
+  } catch (error) {
+    console.warn('Could not read saved wishlist.', error)
     return []
   }
 }
 
 export function WishlistProvider({ children }) {
-  const [items, setItems] = useState(readStoredWishlist)
+  const [items, setItems] = useState(getSavedWishlist)
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
-    } catch {
-      // Ignore storage write errors
+      window.localStorage.setItem(wishlistStorageKey, JSON.stringify(items))
+    } catch (error) {
+      console.warn('Could not save wishlist.', error)
     }
   }, [items])
 

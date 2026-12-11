@@ -1,26 +1,30 @@
 import { useEffect, useState } from 'react'
 import CartContext from './cartContext.js'
 
-const STORAGE_KEY = 'aromapro_cart'
+const cartStorageKey = 'aromapro-cart'
 
-function readStoredCart() {
+function getSavedCart() {
+  const savedCart = window.localStorage.getItem(cartStorageKey)
+
+  if (!savedCart) return []
+
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
-    const parsed = raw ? JSON.parse(raw) : []
-    return Array.isArray(parsed) ? parsed : []
-  } catch {
+    const parsedCart = JSON.parse(savedCart)
+    return Array.isArray(parsedCart) ? parsedCart : []
+  } catch (error) {
+    console.warn('Could not read saved cart.', error)
     return []
   }
 }
 
 export function CartProvider({ children }) {
-  const [items, setItems] = useState(readStoredCart)
+  const [items, setItems] = useState(getSavedCart)
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
-    } catch {
-      // Ignore storage write errors
+      window.localStorage.setItem(cartStorageKey, JSON.stringify(items))
+    } catch (error) {
+      console.warn('Could not save cart.', error)
     }
   }, [items])
 

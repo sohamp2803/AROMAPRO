@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import {
   ArrowRight,
@@ -161,6 +161,19 @@ const diffuserOptions = [
 function HomePage() {
   const [selectedDiffuser, setSelectedDiffuser] = useState(diffuserOptions[0])
   const selectedProduct = products.find((product) => product.slug === selectedDiffuser.slug)
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setSelectedDiffuser((current) => {
+        const currentIndex = diffuserOptions.findIndex(
+          (option) => option.name === current.name,
+        )
+        return diffuserOptions[(currentIndex + 1) % diffuserOptions.length]
+      })
+    }, 2000)
+
+    return () => window.clearInterval(timer)
+  }, [])
 
   return (
     <main className="bg-white">
