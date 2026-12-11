@@ -1,15 +1,22 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router'
-import { Heart, Menu, Search, X } from 'lucide-react'
+import { Link } from 'react-router'
+import { ChevronDown, Heart, Menu, Search, X } from 'lucide-react'
 import useCart from '../../hooks/useCart.js'
 import useWishlist from '../../hooks/useWishlist.js'
 
 const navLinks = [
-  { label: 'New Drops', to: '/new-drops' },
-  { label: 'Diffusers', to: '/diffusers' },
-  { label: 'Fragrance Oils', to: '/fragrance-oils' },
-  { label: 'Commercial', to: '/commercial' },
-  { label: 'Contact', to: '/contact' },
+  { label: 'Home', to: '/' },
+  { label: 'Collection', to: '/shop', dropdown: true },
+  { label: 'About Us', to: '/about' },
+  { label: 'Scent Stories', to: '/new-drops' },
+  { label: 'Wholesale', to: '/wholesale' },
+]
+
+const collectionLinks = [
+  { label: 'Shop All', to: '/shop' },
+  { label: 'Luxury Cold Air Diffusers', to: '/diffusers' },
+  { label: 'Luxury Fragrance Oils', to: '/fragrance-oils' },
+  { label: 'Luxury Hotel-Inspired Fragrances', to: '/shop' },
 ]
 
 function UserIcon() {
@@ -27,28 +34,6 @@ function UserIcon() {
   )
 }
 
-function StoreIcon() {
-  return (
-    <svg
-      width="25"
-      height="25"
-      viewBox="6 6 52 52"
-      xmlns="http://www.w3.org/2000/svg"
-      strokeWidth="3"
-      stroke="currentColor"
-      fill="none"
-    >
-      <path d="M52,27.18V52.76a2.92,2.92,0,0,1-3,2.84H15a2.92,2.92,0,0,1-3-2.84V27.17" />
-      <polyline points="26.26 55.52 26.26 38.45 37.84 38.45 37.84 55.52" />
-      <path d="M8.44,19.18s-1.1,7.76,6.45,8.94a7.17,7.17,0,0,0,6.1-2A7.43,7.43,0,0,0,32,26a7.4,7.4,0,0,0,5,2.49,11.82,11.82,0,0,0,5.9-2.15,6.66,6.66,0,0,0,4.67,2.15,8,8,0,0,0,7.93-9.3L50.78,9.05a1,1,0,0,0-.94-.65H14a1,1,0,0,0-.94.66Z" />
-      <line x1="8.44" y1="19.18" x2="55.54" y2="19.18" />
-      <line x1="21.04" y1="19.18" x2="21.04" y2="8.4" />
-      <line x1="32.05" y1="19.18" x2="32.05" y2="8.4" />
-      <line x1="43.01" y1="19.18" x2="43.01" y2="8.4" />
-    </svg>
-  )
-}
-
 function BagIcon() {
   return (
     <svg width="23" height="22" viewBox="0 0 21 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -61,25 +46,19 @@ function Header() {
   const { items } = useCart()
   const { items: wishlistItems } = useWishlist()
   const itemCount = items.reduce((total, item) => total + item.quantity, 0)
+  const wishlistCount = wishlistItems.length
   const [menuOpen, setMenuOpen] = useState(false)
-  const [searchQuery, setSearchQuery] = useState('')
-  const navigate = useNavigate()
-
-  function handleSearchSubmit(event) {
-    event.preventDefault()
-    const trimmed = searchQuery.trim()
-    navigate(trimmed ? `/shop?query=${encodeURIComponent(trimmed)}` : '/shop')
-  }
+  const [collectionOpen, setCollectionOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/15 bg-black/50 text-white backdrop-blur-xl transition-colors">
-      <div className="mx-auto flex h-16 max-w-360 items-center justify-between gap-4 px-4 sm:px-8 lg:px-12">
+    <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white text-black">
+      <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-8 lg:px-12">
         <div className="flex items-center gap-2 lg:hidden">
           <button
             aria-controls="primary-navigation"
             aria-expanded={menuOpen}
             aria-label="Toggle menu"
-            className="inline-flex h-10 w-10 items-center justify-center text-white transition hover:opacity-70"
+            className="inline-flex h-10 w-10 items-center justify-center text-black transition hover:opacity-70"
             onClick={() => setMenuOpen(!menuOpen)}
             type="button"
           >
@@ -89,56 +68,87 @@ function Header() {
 
         <Link
           aria-label="AromaPro home"
-          className="font-display text-xl font-bold uppercase tracking-[-0.04em] text-white sm:text-2xl"
+          className="font-display text-xl font-bold uppercase tracking-[-0.04em] text-black sm:text-2xl"
           to="/"
         >
-          AROMA<span className="ml-0.5 font-medium text-neutral-300">PRO</span>
+          AROMA<span className="ml-0.5 font-normal text-neutral-600">PRO</span>
         </Link>
 
         <nav
           aria-label="Main navigation"
-          className="hidden items-center gap-7 lg:flex"
+          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 lg:flex"
         >
           {navLinks.map((link) => (
-            <Link
-              className="relative py-1 text-[12px] font-bold uppercase tracking-[0.12em] text-white transition after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-white after:transition-all hover:after:w-full"
-              key={link.label}
-              to={link.to}
-            >
-              {link.label}
-            </Link>
+            link.dropdown ? (
+              <div
+                className="relative"
+                key={link.label}
+                onMouseEnter={() => setCollectionOpen(true)}
+                onMouseLeave={() => setCollectionOpen(false)}
+              >
+                <button
+                  aria-expanded={collectionOpen}
+                  className="flex items-center gap-1.5 py-5 text-[12px] font-bold uppercase tracking-[0.12em] text-neutral-500 transition hover:text-black"
+                  onClick={() => setCollectionOpen(!collectionOpen)}
+                  type="button"
+                >
+                  {link.label}
+                  <ChevronDown size={13} strokeWidth={1.8} />
+                </button>
+                {collectionOpen && (
+                  <div className="absolute left-1/2 top-full w-52 -translate-x-1/2 rounded-md bg-white px-5 py-4 text-[13px] text-black shadow-[0_8px_24px_rgba(0,0,0,0.16)]">
+                    {collectionLinks.map((item) => (
+                      <Link
+                        className="block py-2 leading-tight transition hover:underline"
+                        key={item.label}
+                        onClick={() => setCollectionOpen(false)}
+                        to={item.to}
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link
+                className="py-5 text-[12px] font-bold uppercase tracking-[0.12em] text-neutral-500 transition hover:text-black"
+                key={link.label}
+                to={link.to}
+              >
+                {link.label}
+              </Link>
+            )
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3.5">
-          <form
-            className="relative flex h-12 w-[140px] items-center rounded-full border border-black/50 bg-white px-4 sm:w-48 md:w-64"
-            id="store-search-panel"
-            onSubmit={handleSearchSubmit}
-            role="search"
+        <div className="ml-auto flex items-center gap-1 sm:gap-2">
+          <Link
+            aria-label="Search products"
+            className="flex h-11 w-9 items-center justify-center text-black transition hover:opacity-70"
+            to="/shop"
+            title="Search"
           >
-            <label className="sr-only" htmlFor="store-search">Search products</label>
-            <input
-              className="min-w-0 flex-1 border-0 bg-transparent pr-8 text-[15px] text-slate-800 outline-none placeholder:text-slate-400"
-              id="store-search"
-              name="query"
-              onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="What are you looking for?"
-              type="search"
-              value={searchQuery}
-            />
-            <button
-              aria-label="Submit search"
-              className="absolute inset-y-0 right-3 flex w-8 items-center justify-center text-slate-900 transition hover:opacity-70"
-              type="submit"
-            >
-              <Search size={20} strokeWidth={1.8} />
-            </button>
-          </form>
+            <Search size={20} strokeWidth={1.8} />
+          </Link>
+
+          <Link
+            aria-label={`Wishlist, ${wishlistCount} items`}
+            className="relative hidden h-11 w-9 items-center justify-center text-black transition hover:opacity-70 sm:flex"
+            title="Wishlist"
+            to="/wishlist"
+          >
+            <Heart size={20} strokeWidth={1.8} />
+            {wishlistCount > 0 && (
+              <span className="absolute -right-1 top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-black px-1 text-[10px] font-bold text-white shadow-xs">
+                {wishlistCount}
+              </span>
+            )}
+          </Link>
 
           <Link
             aria-label="Account"
-            className="hidden h-11 w-10 items-center justify-center text-white transition hover:opacity-70 sm:flex"
+            className="hidden h-11 w-9 items-center justify-center text-black transition hover:opacity-70 sm:flex"
             title="Account"
             to="/login"
           >
@@ -146,34 +156,12 @@ function Header() {
           </Link>
 
           <Link
-            aria-label={`Wishlist, ${wishlistItems.length} items`}
-            className="relative hidden h-11 w-10 items-center justify-center text-white transition hover:opacity-70 sm:flex"
-            to="/wishlist"
-          >
-            <Heart size={23} strokeWidth={1.8} />
-            {wishlistItems.length > 0 && (
-              <span className="absolute -right-0.5 top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold text-black">
-                {wishlistItems.length}
-              </span>
-            )}
-          </Link>
-
-          <Link
-            aria-label="Shop all products"
-            className="hidden h-11 w-10 items-center justify-center text-white transition hover:opacity-70 sm:flex"
-            to="/shop"
-            title="Shop"
-          >
-            <StoreIcon />
-          </Link>
-
-          <Link
             aria-label={`Bag, ${itemCount} items`}
-            className="relative flex h-11 w-10 items-center justify-center text-white transition hover:opacity-70"
+            className="relative flex h-11 w-9 items-center justify-center text-black transition hover:opacity-70"
             to="/cart"
           >
             <BagIcon />
-            <span className="absolute -right-1 top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold text-black shadow-xs">
+            <span className="absolute -right-1 top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-black px-1 text-[10px] font-bold text-white shadow-xs">
               {itemCount}
             </span>
           </Link>
@@ -183,13 +171,13 @@ function Header() {
       {menuOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-white/15 bg-black/85 px-5 py-4 text-white backdrop-blur-xl lg:hidden"
+          className="border-t border-neutral-200 bg-white px-5 py-4 text-black lg:hidden"
           id="primary-navigation"
         >
-          <div className="flex flex-col divide-y divide-white/10">
+          <div className="flex flex-col divide-y divide-neutral-200">
             {navLinks.map((link) => (
               <Link
-                className="py-3 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:text-neutral-300"
+                className="py-3 text-xs font-bold uppercase tracking-[0.14em] text-black transition hover:text-neutral-500"
                 key={link.label}
                 onClick={() => setMenuOpen(false)}
                 to={link.to}
@@ -198,18 +186,11 @@ function Header() {
               </Link>
             ))}
             <Link
-              className="py-3 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:text-neutral-300"
+              className="py-3 text-xs font-bold uppercase tracking-[0.14em] text-black transition hover:text-neutral-500"
               onClick={() => setMenuOpen(false)}
               to="/login"
             >
               Sign In / Account
-            </Link>
-            <Link
-              className="py-3 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:text-neutral-300"
-              onClick={() => setMenuOpen(false)}
-              to="/wishlist"
-            >
-              Wishlist ({wishlistItems.length})
             </Link>
           </div>
         </nav>

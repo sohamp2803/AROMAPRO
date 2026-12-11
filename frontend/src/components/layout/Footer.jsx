@@ -40,10 +40,11 @@ function Footer() {
         <div>
           <h2 className="mb-4 text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-400">Info & Support</h2>
           <ul className="flex flex-col gap-2.5 text-sm text-neutral-200">
+            <li><Link className="transition hover:text-white hover:underline" to="/about">About Us</Link></li>
+            <li><Link className="transition hover:text-white hover:underline" to="/wholesale">Wholesale</Link></li>
             <li><Link className="transition hover:text-white hover:underline" to="/contact">Contact Us</Link></li>
             <li><Link className="transition hover:text-white hover:underline" to="/wishlist">Wishlist</Link></li>
             <li><Link className="transition hover:text-white hover:underline" to="/cart">Shopping Bag</Link></li>
-            <li><Link className="transition hover:text-white hover:underline" to="/contact-us">Commercial Inquiries</Link></li>
           </ul>
         </div>
 
