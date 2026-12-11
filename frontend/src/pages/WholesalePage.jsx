@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useForm } from 'react-hook-form'
 import { Link } from 'react-router'
 import {
   ArrowRight,
@@ -106,50 +107,63 @@ const volumeOptions = [
   'Enterprise / Distribution (200+ units)',
 ]
 
-const initialFormState = {
-  fullName: '',
-  businessName: '',
-  email: '',
-  phone: '',
-  country: '',
-  businessType: '',
-  website: '',
-  orderVolume: '',
-  message: '',
+function getInputClass(hasError) {
+  return `w-full border bg-white px-3.5 py-3 text-sm text-black outline-none transition placeholder:text-neutral-400 ${
+    hasError
+      ? 'border-rose-600 focus:border-rose-600'
+      : 'border-neutral-300 focus:border-black'
+  }`
+}
+
+function FieldError({ error }) {
+  if (!error) return null
+  return (
+    <p className="mt-1.5 text-xs font-medium text-rose-600" role="alert">
+      {error.message}
+    </p>
+  )
 }
 
 function WholesalePage() {
-  const [formData, setFormData] = useState(initialFormState)
   const [submittedApplication, setSubmittedApplication] = useState(null)
 
-  function handleChange(event) {
-    const { name, value } = event.target
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }))
-  }
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    reset,
+    formState: { errors },
+  } = useForm({
+    mode: 'onTouched',
+    defaultValues: {
+      fullName: '',
+      businessName: '',
+      email: '',
+      phone: '',
+      country: '',
+      businessType: '',
+      website: '',
+      orderVolume: '',
+      message: '',
+    },
+  })
 
   function handleSelectOpportunity(businessType) {
-    setFormData((prev) => ({
-      ...prev,
-      businessType,
-    }))
+    setValue('businessType', businessType, { shouldValidate: true, shouldDirty: true })
     const formSection = document.getElementById('wholesale-form')
     if (formSection) {
       formSection.scrollIntoView({ behavior: 'smooth' })
     }
   }
 
-  function handleSubmit(event) {
-    event.preventDefault()
+  function onSubmit(data) {
     setSubmittedApplication({
-      fullName: formData.fullName.trim(),
-      businessName: formData.businessName.trim(),
-      email: formData.email.trim(),
-      businessType: formData.businessType,
+      fullName: data.fullName.trim(),
+      businessName: data.businessName.trim(),
+      email: data.email.trim(),
+      businessType: data.businessType,
     })
-    setFormData(initialFormState)
+    reset()
   }
 
   return (
@@ -363,7 +377,7 @@ function WholesalePage() {
               </div>
             )}
 
-            <form className="space-y-5" onSubmit={handleSubmit}>
+            <form className="space-y-5" noValidate onSubmit={handleSubmit(onSubmit)}>
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label
@@ -373,15 +387,20 @@ function WholesalePage() {
                     Full Name *
                   </label>
                   <input
-                    className="w-full border border-neutral-300 bg-white px-3.5 py-3 text-sm text-black outline-none transition placeholder:text-neutral-400 focus:border-black"
+                    aria-invalid={Boolean(errors.fullName)}
+                    className={getInputClass(errors.fullName)}
                     id="wholesale-full-name"
-                    name="fullName"
-                    onChange={handleChange}
                     placeholder="Your full name"
-                    required
                     type="text"
-                    value={formData.fullName}
+                    {...register('fullName', {
+                      required: 'Full name is required',
+                      minLength: {
+                        value: 2,
+                        message: 'Full name must be at least 2 characters',
+                      },
+                    })}
                   />
+                  <FieldError error={errors.fullName} />
                 </div>
 
                 <div>
@@ -392,15 +411,20 @@ function WholesalePage() {
                     Business Name *
                   </label>
                   <input
-                    className="w-full border border-neutral-300 bg-white px-3.5 py-3 text-sm text-black outline-none transition placeholder:text-neutral-400 focus:border-black"
+                    aria-invalid={Boolean(errors.businessName)}
+                    className={getInputClass(errors.businessName)}
                     id="wholesale-business-name"
-                    name="businessName"
-                    onChange={handleChange}
                     placeholder="Company or studio name"
-                    required
                     type="text"
-                    value={formData.businessName}
+                    {...register('businessName', {
+                      required: 'Business name is required',
+                      minLength: {
+                        value: 2,
+                        message: 'Business name must be at least 2 characters',
+                      },
+                    })}
                   />
+                  <FieldError error={errors.businessName} />
                 </div>
               </div>
 
@@ -413,15 +437,20 @@ function WholesalePage() {
                     Email Address *
                   </label>
                   <input
-                    className="w-full border border-neutral-300 bg-white px-3.5 py-3 text-sm text-black outline-none transition placeholder:text-neutral-400 focus:border-black"
+                    aria-invalid={Boolean(errors.email)}
+                    className={getInputClass(errors.email)}
                     id="wholesale-email"
-                    name="email"
-                    onChange={handleChange}
                     placeholder="you@company.com"
-                    required
                     type="email"
-                    value={formData.email}
+                    {...register('email', {
+                      required: 'Email address is required',
+                      pattern: {
+                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                        message: 'Enter a valid email address',
+                      },
+                    })}
                   />
+                  <FieldError error={errors.email} />
                 </div>
 
                 <div>
@@ -432,15 +461,22 @@ function WholesalePage() {
                     Phone Number *
                   </label>
                   <input
-                    className="w-full border border-neutral-300 bg-white px-3.5 py-3 text-sm text-black outline-none transition placeholder:text-neutral-400 focus:border-black"
+                    aria-invalid={Boolean(errors.phone)}
+                    className={getInputClass(errors.phone)}
                     id="wholesale-phone"
-                    name="phone"
-                    onChange={handleChange}
                     placeholder="+61 400 000 000"
-                    required
                     type="tel"
-                    value={formData.phone}
+                    {...register('phone', {
+                      required: 'Phone number is required',
+                      validate: (value) => {
+                        const digits = value.replace(/\D/g, '')
+                        return digits.length >= 8 && digits.length <= 15
+                          ? true
+                          : 'Enter a valid phone number (8–15 digits)'
+                      },
+                    })}
                   />
+                  <FieldError error={errors.phone} />
                 </div>
               </div>
 
@@ -453,15 +489,20 @@ function WholesalePage() {
                     Country *
                   </label>
                   <input
-                    className="w-full border border-neutral-300 bg-white px-3.5 py-3 text-sm text-black outline-none transition placeholder:text-neutral-400 focus:border-black"
+                    aria-invalid={Boolean(errors.country)}
+                    className={getInputClass(errors.country)}
                     id="wholesale-country"
-                    name="country"
-                    onChange={handleChange}
                     placeholder="Country / Region"
-                    required
                     type="text"
-                    value={formData.country}
+                    {...register('country', {
+                      required: 'Country is required',
+                      minLength: {
+                        value: 2,
+                        message: 'Enter a valid country or region',
+                      },
+                    })}
                   />
+                  <FieldError error={errors.country} />
                 </div>
 
                 <div>
@@ -472,12 +513,12 @@ function WholesalePage() {
                     Business Type *
                   </label>
                   <select
-                    className="w-full border border-neutral-300 bg-white px-3.5 py-3 text-sm text-black outline-none transition focus:border-black"
+                    aria-invalid={Boolean(errors.businessType)}
+                    className={getInputClass(errors.businessType)}
                     id="wholesale-business-type"
-                    name="businessType"
-                    onChange={handleChange}
-                    required
-                    value={formData.businessType}
+                    {...register('businessType', {
+                      required: 'Please select a business type',
+                    })}
                   >
                     <option value="">Select business type</option>
                     {opportunities.map((item) => (
@@ -486,6 +527,7 @@ function WholesalePage() {
                       </option>
                     ))}
                   </select>
+                  <FieldError error={errors.businessType} />
                 </div>
               </div>
 
@@ -498,14 +540,22 @@ function WholesalePage() {
                     Website <span className="font-normal text-neutral-500">(Optional)</span>
                   </label>
                   <input
-                    className="w-full border border-neutral-300 bg-white px-3.5 py-3 text-sm text-black outline-none transition placeholder:text-neutral-400 focus:border-black"
+                    aria-invalid={Boolean(errors.website)}
+                    className={getInputClass(errors.website)}
                     id="wholesale-website"
-                    name="website"
-                    onChange={handleChange}
                     placeholder="https://yourbusiness.com"
                     type="url"
-                    value={formData.website}
+                    {...register('website', {
+                      validate: (value) => {
+                        const trimmed = value.trim()
+                        if (!trimmed) return true
+                        return /^https?:\/\/.+\..+/.test(trimmed)
+                          ? true
+                          : 'Enter a valid URL starting with http:// or https://'
+                      },
+                    })}
                   />
+                  <FieldError error={errors.website} />
                 </div>
 
                 <div>
@@ -516,12 +566,12 @@ function WholesalePage() {
                     Estimated Order Volume *
                   </label>
                   <select
-                    className="w-full border border-neutral-300 bg-white px-3.5 py-3 text-sm text-black outline-none transition focus:border-black"
+                    aria-invalid={Boolean(errors.orderVolume)}
+                    className={getInputClass(errors.orderVolume)}
                     id="wholesale-volume"
-                    name="orderVolume"
-                    onChange={handleChange}
-                    required
-                    value={formData.orderVolume}
+                    {...register('orderVolume', {
+                      required: 'Please select an estimated order volume',
+                    })}
                   >
                     <option value="">Select estimated volume</option>
                     {volumeOptions.map((option) => (
@@ -530,6 +580,7 @@ function WholesalePage() {
                       </option>
                     ))}
                   </select>
+                  <FieldError error={errors.orderVolume} />
                 </div>
               </div>
 
@@ -541,15 +592,20 @@ function WholesalePage() {
                   Message *
                 </label>
                 <textarea
-                  className="min-h-32 w-full resize-y border border-neutral-300 bg-white px-3.5 py-3 text-sm text-black outline-none transition placeholder:text-neutral-400 focus:border-black"
+                  aria-invalid={Boolean(errors.message)}
+                  className={`${getInputClass(errors.message)} min-h-32 resize-y`}
                   id="wholesale-message"
-                  name="message"
-                  onChange={handleChange}
                   placeholder="Tell us about your spaces, target launch timeline, preferred diffuser models, or fragrance oil requirements..."
-                  required
                   rows={5}
-                  value={formData.message}
+                  {...register('message', {
+                    required: 'Message is required',
+                    minLength: {
+                      value: 10,
+                      message: 'Please enter at least 10 characters about your enquiry',
+                    },
+                  })}
                 />
+                <FieldError error={errors.message} />
               </div>
 
               <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">

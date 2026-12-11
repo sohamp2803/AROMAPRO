@@ -1,7 +1,6 @@
 import { Link } from 'react-router'
 import { ArrowRight } from 'lucide-react'
 import CartItem from '../components/cart/CartItem.jsx'
-import Button from '../components/common/Button.jsx'
 import ProductCard from '../components/product/ProductCard.jsx'
 import { products } from '../data/products.js'
 import useCart from '../hooks/useCart.js'
@@ -49,10 +48,13 @@ function CartPage() {
               <p className="mt-4 text-xs leading-5 text-neutral-500">
                 Shipping and taxes calculated at checkout.
               </p>
-              <Button className="mt-6 w-full justify-between bg-black px-5 py-4 text-xs font-bold uppercase tracking-[0.14em] text-white hover:bg-neutral-800">
+              <Link
+                className="mt-6 flex w-full items-center justify-between bg-black px-5 py-4 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:bg-neutral-800"
+                to="/checkout"
+              >
                 <span>Checkout</span>
                 <ArrowRight size={15} />
-              </Button>
+              </Link>
               <Link
                 className="mt-4 block text-center text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-600 underline underline-offset-4 hover:text-black"
                 to="/shop"
