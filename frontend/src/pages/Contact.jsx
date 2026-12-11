@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useForm } from 'react-hook-form'
 import { Link } from 'react-router'
 import {
   ArrowRight,
@@ -88,36 +89,51 @@ const faqs = [
   },
 ]
 
-const initialFormState = {
-  name: '',
-  email: '',
-  phone: '',
-  subject: 'Product Enquiry',
-  company: '',
-  message: '',
+function getInputClass(hasError) {
+  return `w-full border bg-white px-3.5 py-3 text-sm text-black outline-none transition placeholder:text-neutral-400 ${
+    hasError
+      ? 'border-rose-600 focus:border-rose-600'
+      : 'border-neutral-300 focus:border-black'
+  }`
+}
+
+function FieldError({ error }) {
+  if (!error) return null
+  return (
+    <p className="mt-1.5 text-xs font-medium text-rose-600" role="alert">
+      {error.message}
+    </p>
+  )
 }
 
 function Contact() {
-  const [formData, setFormData] = useState(initialFormState)
   const [submittedDetails, setSubmittedDetails] = useState(null)
   const [openFaq, setOpenFaq] = useState(0)
 
-  function handleChange(event) {
-    const { name, value } = event.target
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }))
-  }
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm({
+    mode: 'onTouched',
+    defaultValues: {
+      name: '',
+      email: '',
+      phone: '',
+      subject: 'Product Enquiry',
+      company: '',
+      message: '',
+    },
+  })
 
-  function handleSubmit(event) {
-    event.preventDefault()
+  function onSubmit(data) {
     setSubmittedDetails({
-      name: formData.name.trim(),
-      email: formData.email.trim(),
-      subject: formData.subject,
+      name: data.name.trim(),
+      email: data.email.trim(),
+      subject: data.subject,
     })
-    setFormData(initialFormState)
+    reset()
   }
 
   return (
@@ -302,7 +318,7 @@ function Contact() {
               </div>
             )}
 
-            <form className="space-y-5" onSubmit={handleSubmit}>
+            <form className="space-y-5" noValidate onSubmit={handleSubmit(onSubmit)}>
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label
@@ -312,15 +328,20 @@ function Contact() {
                     Full Name *
                   </label>
                   <input
-                    className="w-full border border-neutral-300 bg-white px-3.5 py-3 text-sm text-black outline-none transition placeholder:text-neutral-400 focus:border-black"
+                    aria-invalid={Boolean(errors.name)}
+                    className={getInputClass(errors.name)}
                     id="contact-name"
-                    name="name"
-                    onChange={handleChange}
                     placeholder="Alex Morgan"
-                    required
                     type="text"
-                    value={formData.name}
+                    {...register('name', {
+                      required: 'Full name is required',
+                      minLength: {
+                        value: 2,
+                        message: 'Full name must be at least 2 characters',
+                      },
+                    })}
                   />
+                  <FieldError error={errors.name} />
                 </div>
 
                 <div>
@@ -331,15 +352,20 @@ function Contact() {
                     Email Address *
                   </label>
                   <input
-                    className="w-full border border-neutral-300 bg-white px-3.5 py-3 text-sm text-black outline-none transition placeholder:text-neutral-400 focus:border-black"
+                    aria-invalid={Boolean(errors.email)}
+                    className={getInputClass(errors.email)}
                     id="contact-email"
-                    name="email"
-                    onChange={handleChange}
                     placeholder="you@example.com"
-                    required
                     type="email"
-                    value={formData.email}
+                    {...register('email', {
+                      required: 'Email address is required',
+                      pattern: {
+                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                        message: 'Enter a valid email address',
+                      },
+                    })}
                   />
+                  <FieldError error={errors.email} />
                 </div>
               </div>
 
@@ -349,17 +375,26 @@ function Contact() {
                     className="mb-2 block text-[11px] font-bold uppercase tracking-[0.14em] text-black"
                     htmlFor="contact-phone"
                   >
-                    Phone Number
+                    Phone Number <span className="font-normal text-neutral-500">(Optional)</span>
                   </label>
                   <input
-                    className="w-full border border-neutral-300 bg-white px-3.5 py-3 text-sm text-black outline-none transition placeholder:text-neutral-400 focus:border-black"
+                    aria-invalid={Boolean(errors.phone)}
+                    className={getInputClass(errors.phone)}
                     id="contact-phone"
-                    name="phone"
-                    onChange={handleChange}
                     placeholder="+61 400 000 000"
                     type="tel"
-                    value={formData.phone}
+                    {...register('phone', {
+                      validate: (value) => {
+                        const trimmed = value.trim()
+                        if (!trimmed) return true
+                        const digits = trimmed.replace(/\D/g, '')
+                        return digits.length >= 8 && digits.length <= 15
+                          ? true
+                          : 'Enter a valid phone number (8–15 digits)'
+                      },
+                    })}
                   />
+                  <FieldError error={errors.phone} />
                 </div>
 
                 <div>
@@ -370,11 +405,12 @@ function Contact() {
                     Enquiry Topic *
                   </label>
                   <select
-                    className="w-full border border-neutral-300 bg-white px-3.5 py-3 text-sm text-black outline-none transition focus:border-black"
+                    aria-invalid={Boolean(errors.subject)}
+                    className={getInputClass(errors.subject)}
                     id="contact-subject"
-                    name="subject"
-                    onChange={handleChange}
-                    value={formData.subject}
+                    {...register('subject', {
+                      required: 'Please select an enquiry topic',
+                    })}
                   >
                     <option value="Product Enquiry">Product Enquiry</option>
                     <option value="Order Support">Order Support</option>
@@ -383,6 +419,7 @@ function Contact() {
                     <option value="Partnership">Partnership</option>
                     <option value="Other">Other</option>
                   </select>
+                  <FieldError error={errors.subject} />
                 </div>
               </div>
 
@@ -391,17 +428,25 @@ function Contact() {
                   className="mb-2 block text-[11px] font-bold uppercase tracking-[0.14em] text-black"
                   htmlFor="contact-company"
                 >
-                  Company / Space Size (Optional)
+                  Company / Space Size <span className="font-normal text-neutral-500">(Optional)</span>
                 </label>
                 <input
-                  className="w-full border border-neutral-300 bg-white px-3.5 py-3 text-sm text-black outline-none transition placeholder:text-neutral-400 focus:border-black"
+                  aria-invalid={Boolean(errors.company)}
+                  className={getInputClass(errors.company)}
                   id="contact-company"
-                  name="company"
-                  onChange={handleChange}
                   placeholder="e.g. Boutique Hotel · 250 sqm lobby"
                   type="text"
-                  value={formData.company}
+                  {...register('company', {
+                    validate: (value) => {
+                      const trimmed = value.trim()
+                      if (!trimmed) return true
+                      return trimmed.length >= 2
+                        ? true
+                        : 'Company or space size must be at least 2 characters'
+                    },
+                  })}
                 />
+                <FieldError error={errors.company} />
               </div>
 
               <div>
@@ -412,15 +457,20 @@ function Contact() {
                   Your Message *
                 </label>
                 <textarea
-                  className="min-h-32 w-full resize-y border border-neutral-300 bg-white px-3.5 py-3 text-sm text-black outline-none transition placeholder:text-neutral-400 focus:border-black"
+                  aria-invalid={Boolean(errors.message)}
+                  className={`${getInputClass(errors.message)} min-h-32 resize-y`}
                   id="contact-message"
-                  name="message"
-                  onChange={handleChange}
                   placeholder="Tell us how we can help you..."
-                  required
                   rows={5}
-                  value={formData.message}
+                  {...register('message', {
+                    required: 'Message is required',
+                    minLength: {
+                      value: 10,
+                      message: 'Please enter at least 10 characters',
+                    },
+                  })}
                 />
+                <FieldError error={errors.message} />
               </div>
 
               <button

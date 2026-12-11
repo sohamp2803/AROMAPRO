@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { ChevronDown, Heart, Menu, Search, X } from 'lucide-react'
 import useCart from '../../hooks/useCart.js'
 import useWishlist from '../../hooks/useWishlist.js'
@@ -43,12 +43,28 @@ function BagIcon() {
 }
 
 function Header() {
+  const { pathname } = useLocation()
   const { items } = useCart()
   const { items: wishlistItems } = useWishlist()
   const itemCount = items.reduce((total, item) => total + item.quantity, 0)
   const wishlistCount = wishlistItems.length
   const [menuOpen, setMenuOpen] = useState(false)
   const [collectionOpen, setCollectionOpen] = useState(false)
+
+  function isLinkActive(link) {
+    if (link.dropdown) {
+      return (
+        pathname === '/shop' ||
+        pathname === '/diffusers' ||
+        pathname === '/fragrance-oils' ||
+        pathname.startsWith('/products/')
+      )
+    }
+    if (link.to === '/about') {
+      return pathname === '/about' || pathname === '/about-us'
+    }
+    return pathname === link.to
+  }
 
   return (
     <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white text-black">
@@ -78,8 +94,9 @@ function Header() {
           aria-label="Main navigation"
           className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 lg:flex"
         >
-          {navLinks.map((link) => (
-            link.dropdown ? (
+          {navLinks.map((link) => {
+            const active = isLinkActive(link)
+            return link.dropdown ? (
               <div
                 className="relative"
                 key={link.label}
@@ -88,7 +105,11 @@ function Header() {
               >
                 <button
                   aria-expanded={collectionOpen}
-                  className="flex items-center gap-1.5 py-5 text-[12px] font-bold uppercase tracking-[0.12em] text-neutral-500 transition hover:text-black"
+                  className={`flex items-center gap-1.5 border-b-2 py-5 text-[12px] font-bold uppercase tracking-[0.12em] transition hover:text-black ${
+                    active
+                      ? 'border-black text-black'
+                      : 'border-transparent text-neutral-500'
+                  }`}
                   onClick={() => setCollectionOpen(!collectionOpen)}
                   type="button"
                 >
@@ -99,7 +120,9 @@ function Header() {
                   <div className="absolute left-1/2 top-full w-52 -translate-x-1/2 rounded-md bg-white px-5 py-4 text-[13px] text-black shadow-[0_8px_24px_rgba(0,0,0,0.16)]">
                     {collectionLinks.map((item) => (
                       <Link
-                        className="block py-2 leading-tight transition hover:underline"
+                        className={`block py-2 leading-tight transition hover:underline ${
+                          pathname === item.to ? 'font-bold underline' : ''
+                        }`}
                         key={item.label}
                         onClick={() => setCollectionOpen(false)}
                         to={item.to}
@@ -112,14 +135,19 @@ function Header() {
               </div>
             ) : (
               <Link
-                className="py-5 text-[12px] font-bold uppercase tracking-[0.12em] text-neutral-500 transition hover:text-black"
+                aria-current={active ? 'page' : undefined}
+                className={`border-b-2 py-5 text-[12px] font-bold uppercase tracking-[0.12em] transition hover:text-black ${
+                  active
+                    ? 'border-black text-black'
+                    : 'border-transparent text-neutral-500'
+                }`}
                 key={link.label}
                 to={link.to}
               >
                 {link.label}
               </Link>
             )
-          ))}
+          })}
         </nav>
 
         <div className="ml-auto flex items-center gap-1 sm:gap-2">
@@ -175,16 +203,24 @@ function Header() {
           id="primary-navigation"
         >
           <div className="flex flex-col divide-y divide-neutral-200">
-            {navLinks.map((link) => (
-              <Link
-                className="py-3 text-xs font-bold uppercase tracking-[0.14em] text-black transition hover:text-neutral-500"
-                key={link.label}
-                onClick={() => setMenuOpen(false)}
-                to={link.to}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const active = isLinkActive(link)
+              return (
+                <Link
+                  aria-current={active ? 'page' : undefined}
+                  className={`py-3 text-xs font-bold uppercase tracking-[0.14em] transition hover:text-black ${
+                    active
+                      ? 'border-l-2 border-black pl-3 text-black'
+                      : 'text-neutral-500'
+                  }`}
+                  key={link.label}
+                  onClick={() => setMenuOpen(false)}
+                  to={link.to}
+                >
+                  {link.label}
+                </Link>
+              )
+            })}
             <Link
               className="py-3 text-xs font-bold uppercase tracking-[0.14em] text-black transition hover:text-neutral-500"
               onClick={() => setMenuOpen(false)}

@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router'
 import AboutPage from '../pages/AboutPage.jsx'
 import CartPage from '../pages/CartPage.jsx'
+import CheckoutPage from '../pages/CheckoutPage.jsx'
 import CommercialPage from '../pages/CommercialPage.jsx'
 import Contact from '../pages/Contact.jsx'
 import DiffusersPage from '../pages/DiffusersPage.jsx'
@@ -26,6 +27,7 @@ function AppRoutes() {
       <Route path="/about-us" element={<AboutPage />} />
       <Route path="/shop" element={<ShopPage />} />
       <Route path="/cart" element={<CartPage />} />
+      <Route path="/checkout" element={<CheckoutPage />} />
       <Route path="/wishlist" element={<WishlistPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/account" element={<LoginPage />} />
