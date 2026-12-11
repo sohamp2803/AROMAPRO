@@ -268,10 +268,10 @@ function HomePage() {
         <div className="mx-auto grid max-w-360 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="relative min-h-[420px] overflow-hidden lg:min-h-[650px]">
             <img
-              alt="A premium fragrance diffuser in a modern living space"
+              alt="AromaPro essential oil in a warm, premium setting"
               className="h-full w-full object-cover"
               loading="lazy"
-              src={images.hero}
+              src="/aromapro-editorial.jpeg"
             />
             <div className="absolute bottom-5 left-5 bg-white px-4 py-3 sm:bottom-8 sm:left-8">
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-500">
