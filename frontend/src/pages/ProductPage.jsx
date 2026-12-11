@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { ArrowLeft, Heart, ShieldCheck, Truck } from 'lucide-react'
 import ProductGallery from '../components/product/ProductGallery.jsx'
@@ -15,6 +15,12 @@ function ProductPage() {
   const [added, setAdded] = useState(false)
   const { addItem } = useCart()
   const { toggleWishlist, isWishlisted } = useWishlist()
+
+  useEffect(() => {
+    if (!added) return undefined
+    const timer = window.setTimeout(() => setAdded(false), 1800)
+    return () => window.clearTimeout(timer)
+  }, [added])
 
   if (!product) {
     return (
@@ -88,7 +94,9 @@ function ProductPage() {
 
         <div className="mt-7 flex gap-3">
           <button
-            className="flex min-h-13 flex-1 items-center justify-between bg-black px-6 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:bg-neutral-800"
+            className={`flex min-h-13 flex-1 cursor-pointer items-center justify-between px-6 text-xs font-bold uppercase tracking-[0.14em] text-white transition ${
+              added ? 'bg-emerald-700 hover:bg-emerald-700' : 'bg-black hover:bg-neutral-800'
+            }`}
             onClick={() => {
               addItem(product, selectedSize)
               setAdded(true)
