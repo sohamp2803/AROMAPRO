@@ -4,11 +4,19 @@ import { useSearchParams } from 'react-router'
 import { ArrowRight, Search, X } from 'lucide-react'
 
 import ProductCard from '../components/product/ProductCard.jsx'
-import { categories } from '../data/categories.js'
-import { products } from '../data/products.js'
+import { useSiteContent, useProducts } from '../context/siteDataContext.js'
 
 function ShopPage() {
   const [searchParams, setSearchParams] = useSearchParams()
+  const products = useProducts()
+  const content = useSiteContent()
+  const categories = content?.categories?.length
+    ? content.categories
+    : [
+        { name: 'Diffusers', slug: 'diffusers' },
+        { name: 'Signature fragrance oils', slug: 'fragrance-oils' },
+        { name: 'Commercial scenting', slug: 'commercial-scenting' },
+      ]
 
   const category = searchParams.get('category')
   const searchTerm = searchParams.get('query') ?? ''

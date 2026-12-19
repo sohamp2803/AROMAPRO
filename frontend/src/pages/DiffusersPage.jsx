@@ -1,7 +1,8 @@
 import { Link } from 'react-router'
 import { ArrowRight, BatteryCharging, Sparkles, Wind } from 'lucide-react'
 import ProductCard from '../components/product/ProductCard.jsx'
-import { images, products } from '../data/products.js'
+import { images } from '../data/products.js'
+import { useProducts } from '../context/siteDataContext.js'
 
 const diffuserFeatures = [
   { icon: Wind, title: 'Cold-Air Atomisation', desc: 'Zero water, zero heat, pure scent.' },
@@ -10,6 +11,7 @@ const diffuserFeatures = [
 ]
 
 function DiffusersPage() {
+  const products = useProducts()
   const diffusers = products.filter((item) => item.categorySlug === 'diffusers')
 
   return (

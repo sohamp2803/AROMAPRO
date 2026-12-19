@@ -1,4 +1,7 @@
 import { Route, Routes } from "react-router";
+import AdminLoginPage from "../pages/admin/AdminLoginPage.jsx";
+import AdminDashboardPage from "../pages/admin/AdminDashboardPage.jsx";
+import AdminLayout from "../components/admin/AdminLayout.jsx";
 import AboutPage from "../pages/AboutPage.jsx";
 import CartPage from "../pages/CartPage.jsx";
 import CheckoutPage from "../pages/CheckoutPage.jsx";
@@ -37,6 +40,10 @@ function AppRoutes() {
       <Route path="/contact-us" element={<Contact />} />
       <Route path="/wholesale" element={<WholesalePage />} />
       <Route path="/products/:slug" element={<ProductPage />} />
+      <Route path="/admin" element={<AdminLoginPage />} />
+      <Route path="/admin/dashboard" element={<AdminLayout />}>
+        <Route index element={<AdminDashboardPage />} />
+      </Route>
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

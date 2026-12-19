@@ -3,13 +3,14 @@ import { Link, useParams } from 'react-router'
 import { ArrowLeft, Heart, ShieldCheck, Truck } from 'lucide-react'
 import ProductGallery from '../components/product/ProductGallery.jsx'
 import SizeSelector from '../components/product/SizeSelector.jsx'
-import { products } from '../data/products.js'
+import { useProducts } from '../context/siteDataContext.js'
 import useCart from '../hooks/useCart.js'
 import useWishlist from '../hooks/useWishlist.js'
 import { formatPrice } from '../utils/formatPrice.js'
 
 function ProductPage() {
   const { slug } = useParams()
+  const products = useProducts()
   const product = products.find((item) => item.slug === slug)
   const [selectedSize, setSelectedSize] = useState(product?.sizes?.[0] ?? 'Standard')
   const [added, setAdded] = useState(false)

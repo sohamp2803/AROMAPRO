@@ -1,9 +1,11 @@
 import { Link } from 'react-router'
 import { ArrowRight } from 'lucide-react'
 import ProductCard from '../components/product/ProductCard.jsx'
-import { images, products } from '../data/products.js'
+import { images } from '../data/products.js'
+import { useProducts } from '../context/siteDataContext.js'
 
 function FragranceOilsPage() {
+  const products = useProducts()
   const oils = products.filter((item) => item.categorySlug === 'fragrance-oils')
 
   return (

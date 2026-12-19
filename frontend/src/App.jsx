@@ -7,6 +7,8 @@ import Header from './components/layout/Header.jsx'
 import LoadingScreen from './components/common/LoadingScreen.jsx'
 import { CartProvider } from './context/CartContext.jsx'
 import { WishlistProvider } from './context/WishlistContext.jsx'
+import { SiteDataProvider } from './context/SiteDataContext.jsx'
+import { AdminAuthProvider } from './context/AdminAuthContext.jsx'
 import AppRoutes from './routes/AppRoutes.jsx'
 
 function ScrollToTop() {
@@ -20,17 +22,28 @@ function ScrollToTop() {
 }
 
 function App() {
+  const { pathname } = useLocation()
+  const isAdminRoute = pathname === '/admin' || pathname.startsWith('/admin/')
+
   return (
     <LoadingScreen>
       <ScrollToTop />
-      <CartProvider>
-        <WishlistProvider>
-          <AnnouncementBar />
-          <Header />
-          <AppRoutes />
-          <Footer />
-        </WishlistProvider>
-      </CartProvider>
+      <SiteDataProvider>
+        <AdminAuthProvider>
+          {isAdminRoute ? (
+            <AppRoutes />
+          ) : (
+            <CartProvider>
+              <WishlistProvider>
+                <AnnouncementBar />
+                <Header />
+                <AppRoutes />
+                <Footer />
+              </WishlistProvider>
+            </CartProvider>
+          )}
+        </AdminAuthProvider>
+      </SiteDataProvider>
     </LoadingScreen>
   )
 }

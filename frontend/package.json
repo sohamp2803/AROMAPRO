@@ -4,8 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --bypass-lock",
     "build": "vite build",
+    "dev:strict": "vite",
     "lint": "eslint .",
     "preview": "vite preview"
   },

@@ -2,13 +2,13 @@ import { Link } from 'react-router'
 import { ArrowRight } from 'lucide-react'
 import CartItem from '../components/cart/CartItem.jsx'
 import ProductCard from '../components/product/ProductCard.jsx'
-import { products } from '../data/products.js'
+import { useProducts } from '../context/siteDataContext.js'
 import useCart from '../hooks/useCart.js'
 import { formatPrice } from '../utils/formatPrice.js'
 
-const popularProducts = products.slice(0, 4)
-
 function CartPage() {
+  const products = useProducts()
+  const popularProducts = products.slice(0, 4)
   const { items, removeItem, updateQuantity, total } = useCart()
   const count = items.reduce((sum, item) => sum + item.quantity, 0)
 

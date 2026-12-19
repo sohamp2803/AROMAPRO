@@ -1,7 +1,8 @@
 import { Link } from 'react-router'
 import { ArrowRight, Building2, CheckCircle2 } from 'lucide-react'
 import ProductCard from '../components/product/ProductCard.jsx'
-import { images, products } from '../data/products.js'
+import { images } from '../data/products.js'
+import { useProducts } from '../context/siteDataContext.js'
 
 const industries = [
   'Luxury Hotels & Lobbies',
@@ -11,6 +12,7 @@ const industries = [
 ]
 
 function CommercialPage() {
+  const products = useProducts()
   const commercialUnits = products.filter(
     (item) => item.categorySlug === 'commercial-scenting',
   )

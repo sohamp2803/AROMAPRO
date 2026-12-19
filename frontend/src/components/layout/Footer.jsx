@@ -1,8 +1,19 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowRight } from 'lucide-react'
+import { useSiteContent } from '../../context/siteDataContext.js'
 
 function Footer() {
+  const content = useSiteContent()
+  const footer = content?.footer || {}
+  const brandName = content?.brandName || 'AROMAPRO'
+  const socials = footer.socials?.length
+    ? footer.socials
+    : [
+        { label: 'Instagram', href: 'https://instagram.com' },
+        { label: 'Facebook', href: 'https://facebook.com' },
+        { label: 'YouTube', href: 'https://youtube.com' },
+      ]
   const [subscribed, setSubscribed] = useState(false)
   const [email, setEmail] = useState('')
 
@@ -14,15 +25,24 @@ function Footer() {
             className="font-display text-2xl font-bold uppercase tracking-[-0.04em] text-white"
             to="/"
           >
-            AROMA<span className="ml-0.5 font-medium text-neutral-400">PRO</span>
+            {brandName}
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-6 text-neutral-400">
-            Waterless cold-air scenting engineered for modern homes, studios, and commercial spaces across Australia.
+            {footer.tagline ||
+              'Waterless cold-air scenting engineered for modern homes, studios, and commercial spaces across Australia.'}
           </p>
           <div className="mt-6 flex flex-wrap gap-3 text-[11px] font-bold uppercase tracking-[0.14em] text-neutral-300">
-            <a className="border border-neutral-700 px-3 py-1.5 transition hover:border-white hover:text-white" href="https://instagram.com" rel="noreferrer" target="_blank">Instagram</a>
-            <a className="border border-neutral-700 px-3 py-1.5 transition hover:border-white hover:text-white" href="https://facebook.com" rel="noreferrer" target="_blank">Facebook</a>
-            <a className="border border-neutral-700 px-3 py-1.5 transition hover:border-white hover:text-white" href="https://youtube.com" rel="noreferrer" target="_blank">YouTube</a>
+            {socials.map((social) => (
+              <a
+                className="border border-neutral-700 px-3 py-1.5 transition hover:border-white hover:text-white"
+                href={social.href}
+                key={social.label}
+                rel="noreferrer"
+                target="_blank"
+              >
+                {social.label}
+              </a>
+            ))}
           </div>
         </div>
 
@@ -89,8 +109,10 @@ function Footer() {
 
       <div className="border-t border-neutral-800">
         <div className="mx-auto flex max-w-360 flex-col gap-3 px-4 py-5 text-[11px] uppercase tracking-[0.14em] text-neutral-400 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
-          <span>© {new Date().getFullYear()} AromaPro Australia. All rights reserved.</span>
-          <span>Prices in AUD · Waterless Cold-Air Scenting</span>
+          <span>
+            © {new Date().getFullYear()} {footer.copyright || 'AromaPro Australia. All rights reserved.'}
+          </span>
+          <span>{footer.footnote || 'Prices in AUD · Waterless Cold-Air Scenting'}</span>
         </div>
       </div>
     </footer>

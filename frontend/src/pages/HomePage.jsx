@@ -20,8 +20,9 @@ import HeroBanner from '../components/home/HeroBanner.jsx'
 import RoomDiffusersSection from '../components/home/RoomDiffusersSection.jsx'
 import SignatureScentsSplit from '../components/home/SignatureScentsSplit.jsx'
 import { images } from '../data/products.js'
+import { useSiteContent } from '../context/siteDataContext.js'
 
-const categoryCards = [
+const defaultCategoryCards = [
   {
     title: 'New Drops',
     tag: 'Latest Releases',
@@ -80,7 +81,7 @@ const categoryCards = [
   },
 ]
 
-const trustItems = [
+const defaultTrustItems = [
   {
     icon: Sparkles,
     title: 'Waterless Cold-Air',
@@ -127,7 +128,7 @@ const scentingSteps = [
   },
 ]
 
-const testimonials = [
+const defaultTestimonials = [
   {
     quote:
       'The scent is beautifully subtle and lasts all day. It has completely changed the feeling of our living room.',
@@ -148,7 +149,7 @@ const testimonials = [
   },
 ]
 
-const diffuserOptions = [
+const defaultDiffuserOptions = [
   {
     name: 'Aura Mini',
     coverage: 'Up to 1,200 sq. ft.',
@@ -183,39 +184,46 @@ const diffuserOptions = [
   },
 ]
 
-function HomePage() {
-  const [selectedDiffuser, setSelectedDiffuser] = useState(
-    diffuserOptions[0]
-  )
+const trustIcons = {
+  sparkles: Sparkles,
+  truck: Truck,
+  shield: ShieldCheck,
+  refresh: RefreshCw,
+}
 
-  const selectedDiffuserIndex = diffuserOptions.findIndex(
-    (option) => option.name === selectedDiffuser.name
+function HomePage() {
+  const content = useSiteContent()
+  const categoryCards = content?.categoryCards?.length
+    ? content.categoryCards
+    : defaultCategoryCards
+  const diffuserOptions = content?.diffuserOptions?.length
+    ? content.diffuserOptions
+    : defaultDiffuserOptions
+  const trustItems = (content?.trustItems?.length ? content.trustItems : defaultTrustItems).map(
+    (item) => ({ ...item, icon: trustIcons[item.icon] || Sparkles })
   )
+  const testimonials = content?.testimonials?.length
+    ? content.testimonials
+    : defaultTestimonials
+
+  const [selectedIndex, setSelectedIndex] = useState(0)
+  const optionCount = diffuserOptions.length
+  const activeIndex = optionCount ? selectedIndex % optionCount : 0
 
   function selectDiffuserOffset(offset) {
-    const nextIndex =
-      (selectedDiffuserIndex + offset + diffuserOptions.length) %
-      diffuserOptions.length
-
-    setSelectedDiffuser(diffuserOptions[nextIndex])
+    if (!optionCount) return
+    setSelectedIndex((current) => (current + offset + optionCount) % optionCount)
   }
 
   // Automatically change selected diffuser every 2 seconds
   useEffect(() => {
+    if (optionCount < 2) return undefined
     const timer = window.setInterval(() => {
-      setSelectedDiffuser((current) => {
-        const currentIndex = diffuserOptions.findIndex(
-          (option) => option.name === current.name
-        )
-
-        return diffuserOptions[
-          (currentIndex + 1) % diffuserOptions.length
-        ]
-      })
+      setSelectedIndex((current) => (current + 1) % optionCount)
     }, 2000)
 
     return () => window.clearInterval(timer)
-  }, [])
+  }, [optionCount])
 
   return (
     <main className="bg-white">
@@ -238,8 +246,7 @@ function HomePage() {
           <div className="relative rounded-2xl border border-neutral-300 bg-white p-2 sm:p-4">
             <div className="grid grid-cols-1 gap-2 bg-[#f4f1eb] sm:grid-cols-4 sm:gap-3">
               {diffuserOptions.map((option, index) => {
-                const isSelected =
-                  selectedDiffuser.name === option.name
+                const isSelected = activeIndex === index
 
                 return (
                   <button
@@ -247,7 +254,7 @@ function HomePage() {
                     type="button"
                     aria-label={`Select ${option.name}`}
                     aria-pressed={isSelected}
-                    onClick={() => setSelectedDiffuser(option)}
+                    onClick={() => setSelectedIndex(index)}
                     className={`${
                       isSelected ? 'flex' : 'hidden sm:flex'
                     } group relative min-w-0 flex-col overflow-hidden rounded-xl border p-3 text-left transition-all duration-300 sm:p-4 ${

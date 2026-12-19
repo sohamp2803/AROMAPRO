@@ -5,8 +5,9 @@ import { Link, useLocation } from "react-router";
 import { ChevronDown, Heart, Menu, Search, X } from "lucide-react";
 import useCart from "../../hooks/useCart.js";
 import useWishlist from "../../hooks/useWishlist.js";
+import { useSiteContent } from "../../context/siteDataContext.js";
 
-const navLinks = [
+const defaultNavLinks = [
   { label: "Home", to: "/" },
   { label: "Collection", to: "/shop", dropdown: true },
   { label: "About Us", to: "/about" },
@@ -14,7 +15,7 @@ const navLinks = [
   { label: "Wholesale", to: "/wholesale" },
 ];
 
-const collectionLinks = [
+const defaultCollectionLinks = [
   { label: "Shop All", to: "/shop" },
   { label: "Luxury Cold Air Diffusers", to: "/diffusers" },
   { label: "Luxury Fragrance Oils", to: "/fragrance-oils" },
@@ -57,6 +58,12 @@ function BagIcon() {
 }
 
 function Header() {
+  const content = useSiteContent();
+  const navLinks = content?.navLinks?.length ? content.navLinks : defaultNavLinks;
+  const collectionLinks = content?.collectionLinks?.length
+    ? content.collectionLinks
+    : defaultCollectionLinks;
+  const brandName = content?.brandName || "AROMAPRO";
   const { pathname } = useLocation();
   const { items } = useCart();
   const { items: wishlistItems } = useWishlist();
@@ -105,7 +112,7 @@ function Header() {
           className="font-display text-xl font-bold uppercase tracking-[-0.04em] text-black sm:text-2xl"
           to="/"
         >
-          AROMA<span className="ml-0.5 font-normal text-neutral-600">PRO</span>
+          {brandName}
         </Link>
 
         <nav

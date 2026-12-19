@@ -1,15 +1,16 @@
 import { Link } from 'react-router'
 import { Heart, Plus } from 'lucide-react'
-import { images, products } from '../../data/products.js'
+import { images } from '../../data/products.js'
+import { useProducts } from '../../context/siteDataContext.js'
 import useCart from '../../hooks/useCart.js'
 import useWishlist from '../../hooks/useWishlist.js'
 import { formatPrice } from '../../utils/formatPrice.js'
 
-const fragranceBottles = products
-  .filter((item) => item.categorySlug === 'fragrance-oils' && item.id !== 'oils-sample-kit')
-  .slice(0, 8)
-
 function SignatureScentsSplit() {
+  const products = useProducts()
+  const fragranceBottles = products
+    .filter((item) => item.categorySlug === 'fragrance-oils' && item.id !== 'oils-sample-kit')
+    .slice(0, 8)
   const { addItem } = useCart()
   const { toggleWishlist, isWishlisted } = useWishlist()
 

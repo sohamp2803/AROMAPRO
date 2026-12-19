@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowRight } from 'lucide-react'
 import ProductCard from '../components/product/ProductCard.jsx'
-import { products } from '../data/products.js'
+import { useProducts } from '../context/siteDataContext.js'
 
 const sortOptions = [
   { label: 'Featured', value: 'featured' },
@@ -11,6 +11,7 @@ const sortOptions = [
 ]
 
 function NewDropsPage() {
+  const products = useProducts()
   const [sortBy, setSortBy] = useState('featured')
 
   const sortedProducts = [...products].sort((a, b) => {

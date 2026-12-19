@@ -9,4 +9,12 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react(), tailwindcss()],
+  server: {
+    host: 'localhost',
+    port: 5173,
+    strictPort: false,
+    proxy: {
+      '/api': 'http://localhost:3000',
+    },
+  },
 })

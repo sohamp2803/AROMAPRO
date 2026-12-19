@@ -1,4 +1,6 @@
-const announcements = [
+import { useSiteContent } from '../../context/siteDataContext.js'
+
+const defaultAnnouncements = [
   'FREE EXPRESS SHIPPING ON ORDERS OVER $150',
   'NEW DROP: WATERLESS COLD-AIR DIFFUSERS',
   'BUY ANY 2 FRAGRANCE OILS & SAVE 15%',
@@ -6,6 +8,11 @@ const announcements = [
 ]
 
 function AnnouncementBar() {
+  const content = useSiteContent()
+  const announcements = content?.announcementBar?.length
+    ? content.announcementBar
+    : defaultAnnouncements
+  if (!announcements.length) return null
   const items = [...announcements, ...announcements]
 
   return (

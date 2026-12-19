@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowRight } from 'lucide-react'
-import { products } from '../../data/products.js'
+import { useProducts } from '../../context/siteDataContext.js'
 import ProductCard from '../product/ProductCard.jsx'
 
 const tabs = [
@@ -12,6 +12,7 @@ const tabs = [
 ]
 
 function FeaturedProducts() {
+  const products = useProducts()
   const [activeTab, setActiveTab] = useState('all')
 
   const filtered =
