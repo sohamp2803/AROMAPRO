@@ -22,36 +22,82 @@ function ProductCard({ product }) {
   const [added, setAdded] = useState(false)
   const [quickViewOpen, setQuickViewOpen] = useState(false)
 
+  // Available variants
   const variants = product.variants?.length
     ? product.variants
     : product.sizes || []
 
-  const [selectedVariant, setSelectedVariant] = useState(variants[0])
+  // Selected variant
+  const [selectedVariant, setSelectedVariant] = useState(
+    variants[0] || ''
+  )
 
+  // Reset selected variant when product changes
+  useEffect(() => {
+    setSelectedVariant(variants[0] || '')
+  }, [product.id])
+
+  // Selected variant details
+  const selectedVariantData =
+    product.variantDetails?.[selectedVariant]
+
+  // Dynamic image and price
+  const currentImage =
+    selectedVariantData?.image || product.image
+
+  const currentPrice =
+    selectedVariantData?.price ?? product.price
+
+  const currentCompareAt =
+    selectedVariantData?.compareAt ?? product.compareAt
+
+  // Wishlist
   const wishlisted = isWishlisted(product.id)
 
+  // Added message timer
   useEffect(() => {
     if (!added) return undefined
 
-    const timer = window.setTimeout(() => setAdded(false), 1500)
+    const timer = window.setTimeout(() => {
+      setAdded(false)
+    }, 1500)
+
     return () => window.clearTimeout(timer)
   }, [added])
 
+  // Dynamic discount
   const discountPercent =
-    product.compareAt && product.compareAt > product.price
+    currentCompareAt && currentCompareAt > currentPrice
       ? Math.round(
-          ((product.compareAt - product.price) / product.compareAt) * 100
+          ((currentCompareAt - currentPrice) / currentCompareAt) *
+            100
         )
       : 0
 
+  // Product with selected variant
+  function getSelectedProduct() {
+    return {
+      ...product,
+      image: currentImage,
+      price: currentPrice,
+      compareAt: currentCompareAt,
+      selectedVariant,
+    }
+  }
+
+  // Add to cart
   function handleQuickAdd() {
-    addItem(product, selectedVariant)
+    addItem(getSelectedProduct(), selectedVariant)
+
     setAdded(true)
-    window.setTimeout(() => navigate('/cart'), 350)
+
+    window.setTimeout(() => {
+      navigate('/cart')
+    }, 350)
   }
 
   function handleModalAdd() {
-    addItem(product, selectedVariant)
+    addItem(getSelectedProduct(), selectedVariant)
     setAdded(true)
   }
 
@@ -69,7 +115,7 @@ function ProductCard({ product }) {
             to={`/products/${product.slug}`}
           >
             <img
-              src={product.image}
+              src={currentImage}
               alt={product.name}
               loading="lazy"
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -87,7 +133,9 @@ function ProductCard({ product }) {
           <button
             type="button"
             aria-label={
-              wishlisted ? 'Remove from wishlist' : 'Add to wishlist'
+              wishlisted
+                ? 'Remove from wishlist'
+                : 'Add to wishlist'
             }
             aria-pressed={wishlisted}
             onClick={() => toggleWishlist(product)}
@@ -159,16 +207,20 @@ function ProductCard({ product }) {
               ))}
           </div>
 
-          {/* Price */}
+          {/* Dynamic Price */}
           <div className="mt-3 flex min-h-[48px] flex-wrap items-center gap-2 border-t border-neutral-100 pt-3">
             <span className="text-[19px] font-semibold text-black">
-              {product.pricePrefix ? `${product.pricePrefix} ` : ''}
-              {formatPrice(product.price)}
+              {selectedVariantData
+                ? ''
+                : product.pricePrefix
+                  ? `${product.pricePrefix} `
+                  : ''}
+              {formatPrice(currentPrice)}
             </span>
 
-            {product.compareAt > product.price && (
+            {currentCompareAt > currentPrice && (
               <del className="text-sm text-neutral-400">
-                {formatPrice(product.compareAt)}
+                {formatPrice(currentCompareAt)}
               </del>
             )}
 
@@ -218,10 +270,10 @@ function ProductCard({ product }) {
               <X size={20} />
             </button>
 
-            {/* Image */}
+            {/* Dynamic Image */}
             <div className="min-h-[320px] bg-[#f5f4f2] lg:min-h-[580px]">
               <img
-                src={product.image}
+                src={currentImage}
                 alt={product.name}
                 className="h-full w-full object-cover"
               />
@@ -240,16 +292,27 @@ function ProductCard({ product }) {
                 {product.name}
               </h2>
 
+              {/* Dynamic Price */}
               <div className="mt-4 flex flex-wrap items-center gap-3">
                 <span className="text-xl font-bold text-black">
-                  {product.pricePrefix ? `${product.pricePrefix} ` : ''}
-                  {formatPrice(product.price)}
+                  {selectedVariantData
+                    ? ''
+                    : product.pricePrefix
+                      ? `${product.pricePrefix} `
+                      : ''}
+                  {formatPrice(currentPrice)}
                 </span>
 
-                {product.compareAt > product.price && (
+                {currentCompareAt > currentPrice && (
                   <del className="text-sm text-neutral-400">
-                    {formatPrice(product.compareAt)}
+                    {formatPrice(currentCompareAt)}
                   </del>
+                )}
+
+                {discountPercent > 0 && (
+                  <span className="text-xs font-bold text-emerald-700">
+                    {discountPercent}% OFF
+                  </span>
                 )}
               </div>
 
@@ -290,7 +353,9 @@ function ProductCard({ product }) {
                   type="button"
                   onClick={handleModalAdd}
                   className={`flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full px-6 text-xs font-bold uppercase text-white ${
-                    added ? 'bg-emerald-700' : 'bg-black hover:bg-neutral-800'
+                    added
+                      ? 'bg-emerald-700'
+                      : 'bg-black hover:bg-neutral-800'
                   }`}
                 >
                   {added ? <Check size={16} /> : <ShoppingBag size={16} />}
